@@ -101,11 +101,123 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scro
 body.hide-welcome .dash-hero{display:none}
 body.hide-dock .quick-dock{display:none}
 @media(max-width:650px){.theme-choices{grid-template-columns:1fr}.theme-choice{display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto;column-gap:10px}.theme-swatch{grid-row:span 2;height:48px}.settings-grid{grid-template-columns:1fr}}
+
+.widget-personalizer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.widget-setting{display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #9bb7a333;border-radius:13px;background:#ffffff08;min-width:0}
+.widget-setting label{display:flex;align-items:center;gap:8px;color:#e4ece5;font-size:12px}
+.widget-setting label input{width:18px;height:18px;accent-color:var(--user-accent);padding:0}
+.widget-setting>input{width:100%;min-width:0;padding:9px 10px;font-size:12px}
+@media(max-width:650px){.widget-personalizer{grid-template-columns:1fr}}
+
+.widget-hidden{display:none!important}
+
+.icon-studio-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.icon-studio-grid label{display:flex;flex-direction:column;gap:7px;color:#c8d9cb;font-size:11px}
+.icon-studio-grid input{width:100%;min-width:0;text-align:center;font-family:Georgia,serif;font-size:22px;padding:9px 4px}
+.icon-presets{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:650px){.icon-studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.icon-set-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dock-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dock-editor label{display:grid;grid-template-columns:62px 48px minmax(0,1fr);align-items:center;gap:7px;padding:8px;border:1px solid #9bb7a333;border-radius:12px;background:#ffffff08;color:#dce8df;font-size:12px}
+.dock-editor input{min-width:0;width:100%;padding:8px 5px;text-align:center;font-size:13px}
+.dock-editor input[data-dock-icon]{font-family:Georgia,serif;font-size:19px}
+@media(max-width:650px){.dock-editor{grid-template-columns:1fr}}
+
+.background-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.background-tile,.background-add,.background-default{position:relative;min-height:126px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;padding:10px;border:1px solid #a6c4ad66;border-radius:14px;background:linear-gradient(145deg,#213b30,#0d1915);color:#f0f5ef;text-align:left}
+.background-tile{background-size:cover;background-position:center}
+.background-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06110de8,transparent 80%)}
+.background-tile>*{position:relative;z-index:1}
+.background-tile b,.background-add b,.background-default b{font-size:12px}
+.background-tile small,.background-add small,.background-default small{font-size:10px;color:#d1dfd4;line-height:1.3}
+.background-tile .bg-remove{position:absolute;z-index:2;right:6px;top:6px;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff80;background:#09130dcc;color:white;font-size:16px}
+.background-tile.selected{outline:2px solid var(--user-accent);outline-offset:2px}
+.background-add,.background-default{align-items:center;justify-content:center;text-align:center;background:#ffffff0a;border-style:dashed}
+.background-add span,.background-default span{font:28px Georgia,serif;color:var(--user-accent)}
+@media(max-width:650px){.background-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.background-tile,.background-add,.background-default{min-height:112px}}
+
+.forest-lilac-swatch{background:linear-gradient(135deg,#10291f 0 58%,#b9a9d7 58% 100%)}
+body.theme-forest-lilac{--user-accent:#b7a4d4;--user-lilac:#c9b9e8}
+body.theme-forest-lilac .glass-card,body.theme-forest-lilac .card{border-color:#a995ca55;background:linear-gradient(145deg,#173126e8,#0c1b16ed)}
+body.theme-forest-lilac .widget-kicker,body.theme-forest-lilac .eyebrow,body.theme-forest-lilac .layout-kicker{color:#c9b9e8}
+body.theme-forest-lilac .glass-card h2,body.theme-forest-lilac .card h2,body.theme-forest-lilac .dash-hero h2 em{color:#d5c8ed}
+body.theme-forest-lilac .widget-icon,body.theme-forest-lilac .hero-orbit,body.theme-forest-lilac .nav button.active{color:#d5c8ed}
+body.theme-forest-lilac .quick-dock{border-color:#b7a4d477}
+body.theme-forest-lilac .dock-item.active{background:#b7a4d42b;border-color:#c9b9e855;color:#f4edff}
+body.theme-forest-lilac .progress span{background:linear-gradient(90deg,#88b99a,#c9b9e8)}
+
+.navigation-editor{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.navigation-setting{display:grid;grid-template-columns:minmax(75px,1fr) 48px minmax(90px,1.3fr) auto;align-items:center;gap:8px;padding:9px;border:1px solid #9bb7a333;border-radius:12px;background:#ffffff08}
+.navigation-setting .nav-setting-name{font-size:12px;color:#dce8df}
+.navigation-setting>input{min-width:0;width:100%;padding:8px 5px;text-align:center;font-size:12px}
+.navigation-setting>input[data-nav-icon]{font-family:Georgia,serif;font-size:19px}
+.navigation-setting>label{display:flex;align-items:center;gap:5px;color:#d4dfd6;font-size:11px;white-space:nowrap}
+.navigation-setting>label input{width:17px;height:17px;accent-color:var(--user-accent)}
+@media(max-width:520px){.navigation-setting{grid-template-columns:1fr 42px minmax(80px,1fr)}.navigation-setting>label{grid-column:1/-1}}
+
+.custom-widget-grid{display:contents}
+.custom-widget-card{min-width:0;padding:16px;border:1px solid #b7a4d455;border-radius:18px;background:linear-gradient(145deg,#173126e8,#0c1b16ed);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 28px #0004}
+.custom-widget-card h3{font:normal 17px Georgia,serif;color:#d5c8ed;margin:0}
+.custom-widget-card .custom-widget-icon{font:23px Georgia,serif;color:#c9b9e8}
+.custom-widget-card textarea,.custom-widget-card input[type=text]{width:100%;margin-top:12px;min-height:90px;resize:vertical;padding:11px;border:1px solid #a995ca55;border-radius:12px;background:#071711aa;color:#eef2ec;font:13px/1.5 inherit}
+.custom-widget-card .custom-widget-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
+.custom-widget-card .custom-widget-actions button{border:1px solid #b7a4d455;border-radius:9px;background:#b7a4d414;color:#e4d9f5;padding:6px 10px;font-size:11px}
+.custom-widget-card .custom-list-item{display:flex;align-items:center;gap:8px;margin-top:9px;color:#e4ece5;font-size:13px}
+.custom-widget-card .custom-list-item input{width:18px;height:18px;accent-color:#b7a4d4}
+.custom-widget-form{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(110px,.8fr) auto;gap:8px;margin:12px 0}
+.custom-widget-form input,.custom-widget-form select{min-width:0;padding:9px;font-size:12px}
+.custom-widget-manager{display:grid;gap:7px}
+.custom-widget-manager-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid #9bb7a333;border-radius:11px;background:#ffffff08;color:#dce8df;font-size:12px}
+.custom-widget-manager-row button{border:1px solid #b7a4d455;border-radius:8px;background:#b7a4d414;color:#e4d9f5;padding:5px 9px}
+@media(max-width:650px){.custom-widget-grid{display:contents}.custom-widget-form{grid-template-columns:1fr 48px}.custom-widget-form select,.custom-widget-form button{grid-column:span 2}}
+
+.custom-widget-card{--cw-accent:#b7a4d4;--cw-soft:#b7a4d41a;border-color:color-mix(in srgb,var(--cw-accent) 42%,transparent);position:relative}
+.custom-widget-card .custom-widget-icon{color:var(--cw-accent)}
+.custom-widget-card h3{color:var(--cw-accent)}
+.custom-widget-card textarea,.custom-widget-card input[type=text]{border-color:color-mix(in srgb,var(--cw-accent) 42%,transparent)}
+.custom-widget-card .custom-list-item input{accent-color:var(--cw-accent)}
+.custom-widget-card .custom-widget-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--cw-accent) 22%,transparent)}
+.custom-widget-card .custom-widget-tools small{color:#b9c9bd;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.custom-widget-card .custom-widget-tools button{border:1px solid color-mix(in srgb,var(--cw-accent) 45%,transparent);border-radius:8px;background:var(--cw-soft);color:#eee8f7;padding:5px 9px;font-size:11px}
+.custom-widget-manager-row{flex-wrap:wrap}
+.custom-widget-manager-row .manager-controls{display:flex;align-items:center;gap:6px}
+.custom-widget-manager-row select{max-width:116px;min-width:0;padding:6px 7px;font-size:11px;border:1px solid #9bb7a355;border-radius:8px;background:#10251c;color:#e8eee8}
+.custom-widget-manager-row button:disabled{opacity:.35}
+.custom-widget-form select{min-width:0}
+
+
+/* V16 — custom widgets are first-class dashboard cards */
+.custom-widget-card{
+  min-width:0;padding:19px;border-radius:22px;
+  border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 42%,transparent);
+  background:linear-gradient(145deg,#1c2b27e8,#111c1bdc);
+  box-shadow:0 14px 34px #0004;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:flex;flex-direction:column;gap:10px;
+}
+.custom-widget-card .custom-widget-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.custom-widget-card .custom-widget-heading{display:flex;align-items:center;gap:10px;min-width:0}
+.custom-widget-card .custom-widget-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:12px;background:var(--cw-soft,#b7a4d420);border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 30%,transparent);font:20px Georgia,serif;color:var(--cw-accent,#b7a4d4)}
+.custom-widget-card h3{font:normal 21px Georgia,serif;color:var(--cw-accent,#b7a4d4);margin:0;overflow-wrap:anywhere}
+.custom-widget-card .custom-widget-type{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#9bb5a2;margin:0 0 2px}
+.custom-widget-card textarea{width:100%;min-height:125px;resize:vertical;padding:12px;border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 35%,transparent);border-radius:13px;background:#07171188;color:#eef2ec;font:13px/1.55 inherit}
+.custom-widget-card .custom-list-item{display:flex;align-items:center;gap:9px;margin-top:7px;padding:8px 9px;border-radius:10px;background:#ffffff08;color:#e4ece5;font-size:13px}
+.custom-widget-card .custom-list-item input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--cw-accent,#b7a4d4)}
+.custom-widget-card .custom-widget-add{display:flex;gap:7px;margin-top:4px}
+.custom-widget-card .custom-widget-add input{min-width:0;flex:1;padding:9px 10px;border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 35%,transparent);border-radius:10px;background:#07171188;color:#eef2ec;font-size:12px}
+.custom-widget-card .custom-widget-add button{min-width:38px;border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 42%,transparent);border-radius:10px;background:var(--cw-soft,#b7a4d420);color:var(--cw-accent,#b7a4d4);font-size:18px}
+.custom-widget-card .custom-widget-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #ffffff12}
+.custom-widget-card .custom-widget-tools small{color:#a8b9ad;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.custom-widget-card .custom-widget-tools button{border:1px solid color-mix(in srgb,var(--cw-accent,#b7a4d4) 40%,transparent);border-radius:8px;background:var(--cw-soft,#b7a4d420);color:#eee8f7;padding:5px 9px;font-size:11px}
+.custom-widget-card .custom-widget-tools button:disabled{opacity:.3}
+@media(max-width:600px){.custom-widget-card{padding:16px}}
+
 </style>
 </head>
 <body><main class="shell">
 <header class="top"><div><div class="eyebrow">A little space to grow · 2027</div><h1>Botanical<br>Yearbook</h1><div class="subtitle">a year of becoming, gently.</div></div><div class="moon" aria-hidden="true">☾ ✧</div></header>
-<nav class="nav" aria-label="Dashboard sections"><button class="active" data-tab="home">⌂ Home</button><button data-tab="care">✿ Self care</button><button data-tab="goals">✧ Goals</button><button data-tab="habits">☘︎ Habits</button><button data-tab="calendar">☾ Calendar</button><button data-tab="journal">✎ Journal</button><button data-tab="bucket">♡ Little joys</button><button data-tab="settings">⚙ Settings</button></nav>
+<nav class="nav" aria-label="Dashboard sections"><button class="active" data-tab="home">⌂ Home</button><button data-tab="care">✿ Self care</button><button data-tab="goals">✧ Goals</button><button data-tab="habits">☘︎ Habits</button><button data-tab="calendar">☾ Calendar</button><button data-tab="journal">✎ Journal</button><button data-tab="bucket">♡ Little joys</button><button data-tab="settings">⚙︎ Settings</button></nav>
 <section id="home" class="section active">
 <div class="dash-hero">
   <div class="hero-copy"><div class="date" id="today"></div><div class="eyebrow">YOUR PERSONAL FIELD GUIDE</div><h2>Good morning,<br><em>let's grow gently.</em></h2><p>Your day, your rituals, your little wins — all in one place.</p><div class="hero-actions"><button class="primary" onclick="jumpTo('journal')">✎ Quick journal</button><button class="glass-btn" onclick="jumpTo('calendar')">☾ View calendar</button><label class="photo-control">✧ Change hero photo<input id="heroPhotoInput" type="file" accept="image/*" aria-label="Choose a hero photo"></label><label class="photo-control">✧ Change forest background<input id="forestPhotoInput" type="file" accept="image/*" aria-label="Choose a forest background photo"></label></div></div>
@@ -116,6 +228,7 @@ body.hide-dock .quick-dock{display:none}
   <button type="button" class="glass-btn" id="layoutToggle" onclick="toggleLayoutMode()">↕ Arrange widgets</button>
 </div>
 <div class="dashboard-grid" id="dashboardGrid">
+  <div id="customWidgetGrid" class="custom-widget-grid"></div>
   <article class="glass-card daily-card" data-widget="daily">
     <div class="widget-head"><div><div class="widget-kicker">THE NOW</div><h2>Today's plan</h2></div><div class="widget-actions"><span class="widget-icon">◷</span><div class="move-controls"><button type="button" onclick="moveWidget(this,-1)" aria-label="Move Today's plan up">↑</button><button type="button" onclick="moveWidget(this,1)" aria-label="Move Today's plan down">↓</button></div></div></div>
     <div class="daily-summary"><span id="dailyCount">0 / 0</span><span class="muted" id="dailyDateLabel">little things, one at a time</span></div><div class="daily-tools"><span id="dailyResetHint">A fresh checklist each day</span><button class="text-link" type="button" onclick="resetDailyTasks()">↻ Reset today</button></div><div class="progress"><span id="dailyBar"></span></div>
@@ -178,6 +291,7 @@ body.hide-dock .quick-dock{display:none}
         <button type="button" class="theme-choice" data-theme-choice="forest" onclick="setThemePreset('forest')"><span class="theme-swatch forest-swatch"></span><b>Emerald forest</b><small>Deep green · botanical glass</small></button>
         <button type="button" class="theme-choice" data-theme-choice="moon" onclick="setThemePreset('moon')"><span class="theme-swatch moon-swatch"></span><b>Moonlit lavender</b><small>Dusky plum · silver sage</small></button>
         <button type="button" class="theme-choice" data-theme-choice="rose" onclick="setThemePreset('rose')"><span class="theme-swatch rose-swatch"></span><b>Rosewood dusk</b><small>Muted rose · warm twilight</small></button>
+        <button type="button" class="theme-choice" data-theme-choice="forestLilac" onclick="setThemePreset('forestLilac')"><span class="theme-swatch forest-lilac-swatch"></span><b>Forest & lilac</b><small>Emerald glass · lilac lettering</small></button>
       </div>
     </div>
     <div class="card">
@@ -198,6 +312,92 @@ body.hide-dock .quick-dock{display:none}
       <label class="setting-toggle"><input id="showWelcome" type="checkbox" checked onchange="setWelcomeVisible(this.checked)"> Show the welcome banner</label>
       <label class="setting-toggle"><input id="showDock" type="checkbox" checked onchange="setDockVisible(this.checked)"> Show the floating shortcut dock</label>
     </div>
+    <div class="card full">
+      <h2>Your dashboard widgets</h2>
+      <p>Choose which cards appear on Home, and give them names that feel more like you.</p>
+      <div id="widgetPersonalizer" class="widget-personalizer">
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="daily" checked onchange="setWidgetVisible('daily',this.checked)"><span>Today's plan</span></label><input aria-label="Rename today's plan widget" data-widget-title="daily" value="Today's plan" maxlength="28" onchange="setWidgetTitle('daily',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="calendar" checked onchange="setWidgetVisible('calendar',this.checked)"><span>Calendar</span></label><input aria-label="Rename calendar widget" data-widget-title="calendar" value="Your calendar" maxlength="28" onchange="setWidgetTitle('calendar',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="morning" checked onchange="setWidgetVisible('morning',this.checked)"><span>Morning ritual</span></label><input aria-label="Rename morning ritual widget" data-widget-title="morning" value="Morning ritual" maxlength="28" onchange="setWidgetTitle('morning',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="habits" checked onchange="setWidgetVisible('habits',this.checked)"><span>Habit garden</span></label><input aria-label="Rename habit widget" data-widget-title="habits" value="Habit garden" maxlength="28" onchange="setWidgetTitle('habits',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="evening" checked onchange="setWidgetVisible('evening',this.checked)"><span>Evening ritual</span></label><input aria-label="Rename evening ritual widget" data-widget-title="evening" value="Evening ritual" maxlength="28" onchange="setWidgetTitle('evening',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="care" checked onchange="setWidgetVisible('care',this.checked)"><span>Care reminders</span></label><input aria-label="Rename care reminders widget" data-widget-title="care" value="Care reminders" maxlength="28" onchange="setWidgetTitle('care',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="focus" checked onchange="setWidgetVisible('focus',this.checked)"><span>Monthly focus</span></label><input aria-label="Rename monthly focus widget" data-widget-title="focus" value="Monthly focus" maxlength="28" onchange="setWidgetTitle('focus',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="note" checked onchange="setWidgetVisible('note',this.checked)"><span>Quick note</span></label><input aria-label="Rename quick note widget" data-widget-title="note" value="Quick note" maxlength="28" onchange="setWidgetTitle('note',this.value)"></div>
+      </div>
+      <button type="button" class="smallbtn" onclick="resetWidgetPersonalization()">Reset widget names & visibility</button>
+    </div>
+    <div class="card full">
+      <h2>Shortcut icon studio</h2>
+      <p>Choose the little text symbols used in your floating dock. These are text glyphs, not colorful emoji.</p>
+      <div class="icon-studio-grid">
+        <label>Home <input maxlength="4" data-dock-symbol="home" value="⌂" oninput="setDockSymbol('home',this.value)"></label>
+        <label>Care <input maxlength="4" data-dock-symbol="care" value="✿" oninput="setDockSymbol('care',this.value)"></label>
+        <label>Habits <input maxlength="4" data-dock-symbol="habits" value="☘︎" oninput="setDockSymbol('habits',this.value)"></label>
+        <label>Calendar <input maxlength="4" data-dock-symbol="calendar" value="☾" oninput="setDockSymbol('calendar',this.value)"></label>
+        <label>Journal <input maxlength="4" data-dock-symbol="journal" value="✎" oninput="setDockSymbol('journal',this.value)"></label>
+      </div>
+      <div class="icon-presets">
+        <button type="button" class="smallbtn" onclick="setDockIconPreset('botanical')">Botanical</button>
+        <button type="button" class="smallbtn" onclick="setDockIconPreset('celestial')">Celestial</button>
+        <button type="button" class="smallbtn" onclick="setDockIconPreset('minimal')">Minimal</button>
+      </div>
+      <p class="settings-note">Tip: symbols such as ✧, ☾, ❧, ♡, and ⌂ usually render as simple text. Some symbols vary by device font.</p>
+    </div>
+    <div class="card full">
+      <h2>Shortcut icon studio</h2>
+      <p>Choose a symbol set for your floating dock, then fine-tune each shortcut. These are text glyphs, not emoji.</p>
+      <div class="icon-set-row">
+        <button type="button" class="smallbtn" onclick="setDockIconSet('botanical')">❧ Botanical</button>
+        <button type="button" class="smallbtn" onclick="setDockIconSet('celestial')">☾ Celestial</button>
+        <button type="button" class="smallbtn" onclick="setDockIconSet('minimal')">⌂ Minimal</button>
+      </div>
+      <div class="dock-editor">
+        <label><span>Home</span><input maxlength="3" data-dock-icon="home" value="⌂" aria-label="Home shortcut symbol" onchange="setDockIcon('home',this.value)"><input maxlength="16" data-dock-label="home" value="Home" aria-label="Home shortcut label" onchange="setDockLabel('home',this.value)"></label>
+        <label><span>Care</span><input maxlength="3" data-dock-icon="care" value="✿" aria-label="Care shortcut symbol" onchange="setDockIcon('care',this.value)"><input maxlength="16" data-dock-label="care" value="Care" aria-label="Care shortcut label" onchange="setDockLabel('care',this.value)"></label>
+        <label><span>Habits</span><input maxlength="3" data-dock-icon="habits" value="☘︎" aria-label="Habits shortcut symbol" onchange="setDockIcon('habits',this.value)"><input maxlength="16" data-dock-label="habits" value="Habits" aria-label="Habits shortcut label" onchange="setDockLabel('habits',this.value)"></label>
+        <label><span>Calendar</span><input maxlength="3" data-dock-icon="calendar" value="☾" aria-label="Calendar shortcut symbol" onchange="setDockIcon('calendar',this.value)"><input maxlength="16" data-dock-label="calendar" value="Calendar" aria-label="Calendar shortcut label" onchange="setDockLabel('calendar',this.value)"></label>
+        <label><span>Journal</span><input maxlength="3" data-dock-icon="journal" value="✎" aria-label="Journal shortcut symbol" onchange="setDockIcon('journal',this.value)"><input maxlength="16" data-dock-label="journal" value="Journal" aria-label="Journal shortcut label" onchange="setDockLabel('journal',this.value)"></label>
+      </div>
+      <p class="settings-note">Tip: try symbols like ✧, ❀, ☽, ♡, ❦, ✎, or ⌂.</p>
+      <button type="button" class="smallbtn" onclick="resetDockIcons()">Restore original shortcut icons</button>
+    </div>
+    <div class="card full">
+      <h2>Background gallery</h2>
+      <p>Save a few favorite scenes and switch the forest atmosphere whenever the mood changes. Your current hero photo and planner content stay separate.</p>
+      <div class="background-gallery" id="backgroundGallery">
+        <button type="button" class="background-add" onclick="document.getElementById('galleryPhotoInput').click()"><span>＋</span><b>Add a photo</b><small>Choose from Photos or Files</small></button>
+        <button type="button" class="background-default" onclick="useDefaultForest()"><span>❧</span><b>Original forest</b><small>Return to the built-in background</small></button>
+      </div>
+      <input id="galleryPhotoInput" type="file" accept="image/*" hidden onchange="addGalleryBackground(this)">
+      <p class="settings-note">Up to 4 saved photos. Images are compressed and stored on this device. If Safari storage is cleared, saved gallery photos may be lost, so keep originals in Photos.</p>
+    </div>
+    <div class="card full">
+      <h2>Navigation studio</h2>
+      <p>Choose which sections appear in your top navigation, and personalize their text symbols and labels. Home and Settings always stay available.</p>
+      <div class="navigation-editor" id="navigationEditor">
+        <div class="navigation-setting"><span class="nav-setting-name">Self care</span><input data-nav-icon="care" value="✿" maxlength="3" aria-label="Self care icon" onchange="setNavItem('care','icon',this.value)"><input data-nav-label="care" value="Self care" maxlength="18" aria-label="Self care label" onchange="setNavItem('care','label',this.value)"><label><input type="checkbox" data-nav-visible="care" checked onchange="setNavItem('care','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Goals</span><input data-nav-icon="goals" value="✧" maxlength="3" aria-label="Goals icon" onchange="setNavItem('goals','icon',this.value)"><input data-nav-label="goals" value="Goals" maxlength="18" aria-label="Goals label" onchange="setNavItem('goals','label',this.value)"><label><input type="checkbox" data-nav-visible="goals" checked onchange="setNavItem('goals','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Habits</span><input data-nav-icon="habits" value="☘︎" maxlength="3" aria-label="Habits icon" onchange="setNavItem('habits','icon',this.value)"><input data-nav-label="habits" value="Habits" maxlength="18" aria-label="Habits label" onchange="setNavItem('habits','label',this.value)"><label><input type="checkbox" data-nav-visible="habits" checked onchange="setNavItem('habits','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Calendar</span><input data-nav-icon="calendar" value="☾" maxlength="3" aria-label="Calendar icon" onchange="setNavItem('calendar','icon',this.value)"><input data-nav-label="calendar" value="Calendar" maxlength="18" aria-label="Calendar label" onchange="setNavItem('calendar','label',this.value)"><label><input type="checkbox" data-nav-visible="calendar" checked onchange="setNavItem('calendar','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Journal</span><input data-nav-icon="journal" value="✎" maxlength="3" aria-label="Journal icon" onchange="setNavItem('journal','icon',this.value)"><input data-nav-label="journal" value="Journal" maxlength="18" aria-label="Journal label" onchange="setNavItem('journal','label',this.value)"><label><input type="checkbox" data-nav-visible="journal" checked onchange="setNavItem('journal','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Little joys</span><input data-nav-icon="bucket" value="♡" maxlength="3" aria-label="Little joys icon" onchange="setNavItem('bucket','icon',this.value)"><input data-nav-label="bucket" value="Little joys" maxlength="18" aria-label="Little joys label" onchange="setNavItem('bucket','label',this.value)"><label><input type="checkbox" data-nav-visible="bucket" checked onchange="setNavItem('bucket','visible',this.checked)"> Show</label></div>
+      </div>
+      <button type="button" class="smallbtn" onclick="resetNavigationStudio()">Restore default navigation</button>
+      <p class="settings-note">Hiding a tab only hides its shortcut. Your saved information inside that section stays intact.</p>
+    </div>
+    <div class="card full">
+      <h2>My custom widgets</h2>
+      <p>Create your own cards for notes, lists, and reminders. Give each one a text symbol, choose its own accent color, and arrange your custom cards in the order you like.</p>
+      <div class="custom-widget-form">
+        <input id="newWidgetTitle" maxlength="32" placeholder="Widget name (e.g. Moon Notes)" aria-label="New widget name">
+        <input id="newWidgetIcon" maxlength="3" value="✧" aria-label="New widget text symbol">
+        <select id="newWidgetType" aria-label="Widget type"><option value="note">Quick note</option><option value="list">Checklist</option><option value="reminder">Reminder</option></select>
+        <button type="button" class="smallbtn" onclick="createCustomWidget()">＋ Create widget</button>
+      </div>
+      <div id="customWidgetManager" class="custom-widget-manager"></div>
+      <p class="settings-note">Your custom widgets now appear alongside the built-in dashboard cards. Choose an individual accent and use the arrows on each card to arrange your custom widgets. Deleting a widget also deletes its contents.</p>
+    </div>
     <div class="card">
       <h2>Home Screen setup</h2><p>For the most app-like experience, add this website to your iPad Home Screen from Safari.</p>
       <ol class="setup-steps"><li>Open the yearbook in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Turn on <b>Open as Web App</b>, if shown, then tap Add.</li></ol>
@@ -210,7 +410,7 @@ body.hide-dock .quick-dock{display:none}
 <nav class="quick-dock" aria-label="Quick dashboard shortcuts">
   <button type="button" class="dock-item active" data-dock="home" onclick="jumpTo('home')"><span>⌂</span><small>Home</small></button>
   <button type="button" class="dock-item" data-dock="care" onclick="jumpTo('care')"><span>✿</span><small>Care</small></button>
-  <button type="button" class="dock-item" data-dock="habits" onclick="jumpTo('habits')"><span class="emoji-icon">☘︎</span><small>Habits</small></button>
+  <button type="button" class="dock-item" data-dock="habits" onclick="jumpTo('habits')"><span>☘︎</span><small>Habits</small></button>
   <button type="button" class="dock-item" data-dock="calendar" onclick="jumpTo('calendar')"><span>☾</span><small>Calendar</small></button>
   <button type="button" class="dock-item" data-dock="journal" onclick="jumpTo('journal')"><span>✎</span><small>Journal</small></button>
 </nav>
@@ -245,10 +445,10 @@ function renderEvents(){let el=document.getElementById('eventsList');el.innerHTM
 function renderAll(){renderList('daily','dailyList');renderList('morning','morning');renderList('evening','evening');renderList('careTasks','careTasks');renderList('habits','habitList');renderList('bucket','bucketList');renderGoals();['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites'].forEach(id=>{let el=document.getElementById(id);if(el)el.value=data[id]||''});if(document.getElementById('monthSelect').options.length)renderCalendar();renderHomeWidgets()}
 function jumpTo(id){
 const PERSONAL_PREFS_KEY='botanical2027Preferences';
-const themePresets={forest:{theme:'forest',accent:'#91b99b'},moon:{theme:'moon',accent:'#a99bc9'},rose:{theme:'rose',accent:'#c49a9e'}};
+const themePresets={forest:{theme:'forest',accent:'#91b99b'},moon:{theme:'moon',accent:'#a99bc9'},rose:{theme:'rose',accent:'#c49a9e'},forestLilac:{theme:'forestLilac',accent:'#b7a4d4'}};
 function readPersonalPrefs(){try{return JSON.parse(localStorage.getItem(PERSONAL_PREFS_KEY)||'{}')}catch(e){return {}}}
 function savePersonalPrefs(p){try{localStorage.setItem(PERSONAL_PREFS_KEY,JSON.stringify(p))}catch(e){}}
-function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel');if(accent)accent.value=p.accent||themePresets[theme].accent;if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Subtle',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
+function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel');if(accent)accent.value=p.accent||themePresets[theme].accent;if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Subtle',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
 function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};savePersonalPrefs(p);applyPersonalPrefs(p)}
 function setThemePreset(theme){const p=themePresets[theme]||themePresets.forest;updatePrefs(p)}
 function setCustomAccent(accent){updatePrefs({accent})}
@@ -258,6 +458,131 @@ function setGlassLevel(value){updatePrefs({glass:Number(value)})}
 function setReduceMotion(value){updatePrefs({reduceMotion:!!value})}
 function setWelcomeVisible(value){updatePrefs({showWelcome:!!value})}
 function setDockVisible(value){updatePrefs({showDock:!!value})}
+
+
+const CUSTOM_WIDGET_KEY='botanical2027CustomWidgets';
+const CUSTOM_WIDGET_ACCENTS={
+  lilac:{label:'Lilac',color:'#b7a4d4'},
+  sage:{label:'Sage',color:'#a9c4a5'},
+  rose:{label:'Dusty rose',color:'#d6a5b4'},
+  moon:{label:'Moonstone',color:'#a9c7d8'},
+  amber:{label:'Amber',color:'#d9b477'},
+  emerald:{label:'Emerald',color:'#77b89a'}
+};
+function readCustomWidgets(){try{return JSON.parse(localStorage.getItem(CUSTOM_WIDGET_KEY)||'[]')}catch(e){return []}}
+function writeCustomWidgets(items){try{localStorage.setItem(CUSTOM_WIDGET_KEY,JSON.stringify(items));return true}catch(e){alert('Could not save this widget on the device. Try shortening its content.');return false}}
+function createCustomWidget(){
+ const title=(document.getElementById('newWidgetTitle').value||'').trim().slice(0,32),
+ icon=(document.getElementById('newWidgetIcon').value||'✧').trim().slice(0,3)||'✧',
+ type=document.getElementById('newWidgetType').value;
+ if(!title){alert('Give your widget a name first.');return}
+ const items=readCustomWidgets();if(items.length>=8){alert('You can create up to 8 custom widgets for now.');return}
+ items.push({id:'custom-'+Date.now(),title,icon,type,accent:'lilac',content:'',items:[]});
+ if(writeCustomWidgets(items)){document.getElementById('newWidgetTitle').value='';renderCustomWidgets();toast()}
+}
+function moveCustomWidget(id,direction){
+ const items=readCustomWidgets(),index=items.findIndex(w=>w.id===id),next=index+direction;
+ if(index<0||next<0||next>=items.length)return;
+ [items[index],items[next]]=[items[next],items[index]];
+ if(writeCustomWidgets(items))renderCustomWidgets();
+}
+function setCustomWidgetAccent(id,accent){
+ if(!CUSTOM_WIDGET_ACCENTS[accent])return;
+ const items=readCustomWidgets(),target=items.find(w=>w.id===id);
+ if(target){target.accent=accent;if(writeCustomWidgets(items))renderCustomWidgets()}
+}
+function renderCustomWidgets(){
+ const grid=document.getElementById('customWidgetGrid'),manager=document.getElementById('customWidgetManager');
+ if(!grid||!manager)return;
+ grid.innerHTML='';manager.innerHTML='';
+ const items=readCustomWidgets();
+ items.forEach((w,index)=>{
+  const accent=CUSTOM_WIDGET_ACCENTS[w.accent]||CUSTOM_WIDGET_ACCENTS.lilac;
+  const card=document.createElement('article');card.className='glass-card custom-widget-card';card.dataset.customWidget=w.id;
+  card.style.setProperty('--cw-accent',accent.color);
+  card.style.setProperty('--cw-soft',accent.color+'20');
+  const head=document.createElement('div');head.className='custom-widget-top';
+  const heading=document.createElement('div');heading.className='custom-widget-heading';
+  const glyph=document.createElement('span');glyph.className='custom-widget-icon';glyph.textContent=w.icon||'✧';
+  const titleWrap=document.createElement('div');const typeLabel=document.createElement('div');typeLabel.className='custom-widget-type';typeLabel.textContent=w.type==='list'?'YOUR CHECKLIST':w.type==='reminder'?'A LITTLE REMINDER':'PERSONAL NOTES';
+  const title=document.createElement('h3');title.textContent=w.title;titleWrap.append(typeLabel,title);heading.append(glyph,titleWrap);head.append(heading);card.append(head);
+  if(w.type==='list'){
+   (w.items||[]).forEach((it,i)=>{
+    const row=document.createElement('label');row.className='custom-list-item';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;
+    cb.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target&&target.items[i]){target.items[i].done=cb.checked;writeCustomWidgets(all)}};
+    const txt=document.createElement('span');txt.textContent=it.text;row.append(cb,txt);card.append(row)
+   });
+   const add=document.createElement('div');add.className='custom-widget-add';
+   const field=document.createElement('input');field.type='text';field.placeholder='Add a list item';field.setAttribute('aria-label','New checklist item');
+   const btn=document.createElement('button');btn.type='button';btn.textContent='＋';
+   btn.onclick=()=>{const val=field.value.trim();if(!val)return;const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);target.items=target.items||[];target.items.push({text:val,done:false});writeCustomWidgets(all);renderCustomWidgets()};
+   add.append(field,btn);card.append(add)
+  }else{
+   const field=document.createElement('textarea');field.value=w.content||'';
+   field.placeholder=w.type==='reminder'?'Write a reminder…':'Write a little something…';
+   field.setAttribute('aria-label',w.title+' content');
+   field.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target){target.content=field.value;writeCustomWidgets(all);toast()}};
+   card.append(field)
+  }
+  const tools=document.createElement('div');tools.className='custom-widget-tools';
+  const tag=document.createElement('small');tag.textContent=accent.label+' accent';
+  const controls=document.createElement('div');
+  [-1,1].forEach(dir=>{const b=document.createElement('button');b.type='button';b.textContent=dir<0?'↑':'↓';b.title=dir<0?'Move widget earlier':'Move widget later';b.disabled=(dir<0&&index===0)||(dir>0&&index===items.length-1);b.onclick=()=>moveCustomWidget(w.id,dir);controls.append(b)});
+  tools.append(tag,controls);card.append(tools);grid.append(card);
+
+  const row=document.createElement('div');row.className='custom-widget-manager-row';
+  const name=document.createElement('span');name.textContent=(w.icon||'✧')+' '+w.title;
+  const managerControls=document.createElement('div');managerControls.className='manager-controls';
+  const select=document.createElement('select');select.setAttribute('aria-label','Accent color for '+w.title);
+  Object.entries(CUSTOM_WIDGET_ACCENTS).forEach(([key,value])=>{const option=document.createElement('option');option.value=key;option.textContent=value.label;if((w.accent||'lilac')===key)option.selected=true;select.append(option)});
+  select.onchange=()=>setCustomWidgetAccent(w.id,select.value);
+  const del=document.createElement('button');del.type='button';del.textContent='Delete';
+  del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id));renderCustomWidgets()}};
+  managerControls.append(select,del);row.append(name,managerControls);manager.append(row)
+ });
+ if(!items.length)manager.textContent='No custom widgets yet — create your first one above.'
+}
+
+
+const NAV_DEFAULTS={care:{icon:'✿',label:'Self care'},goals:{icon:'✧',label:'Goals'},habits:{icon:'☘︎',label:'Habits'},calendar:{icon:'☾',label:'Calendar'},journal:{icon:'✎',label:'Journal'},bucket:{icon:'♡',label:'Little joys'}};
+function applyNavigationStudio(){const p=readPersonalPrefs(),nav=p.navigation||{};Object.keys(NAV_DEFAULTS).forEach(id=>{const item=nav[id]||{},button=document.querySelector('.nav [data-tab="'+id+'"]');if(button){button.hidden=item.visible===false;button.textContent=(item.icon||NAV_DEFAULTS[id].icon)+' '+(item.label||NAV_DEFAULTS[id].label)}const icon=document.querySelector('[data-nav-icon="'+id+'"]'),label=document.querySelector('[data-nav-label="'+id+'"]'),visible=document.querySelector('[data-nav-visible="'+id+'"]');if(icon)icon.value=item.icon||NAV_DEFAULTS[id].icon;if(label)label.value=item.label||NAV_DEFAULTS[id].label;if(visible)visible.checked=item.visible!==false})}
+function setNavItem(id,key,value){const p=readPersonalPrefs(),nav={...(p.navigation||{})},item={...(nav[id]||{})};if(key==='icon')item.icon=(value||'').trim().slice(0,3)||NAV_DEFAULTS[id].icon;if(key==='label')item.label=(value||'').trim().slice(0,18)||NAV_DEFAULTS[id].label;if(key==='visible')item.visible=!!value;nav[id]=item;updatePrefs({navigation:nav});applyNavigationStudio()}
+function resetNavigationStudio(){updatePrefs({navigation:{}});applyNavigationStudio()}
+
+
+const BACKGROUND_GALLERY_KEY='botanical2027BackgroundGallery';
+let activeGalleryBackground='current';
+function readBackgroundGallery(){try{return JSON.parse(localStorage.getItem(BACKGROUND_GALLERY_KEY)||'[]')}catch(e){return []}}
+function writeBackgroundGallery(items){try{localStorage.setItem(BACKGROUND_GALLERY_KEY,JSON.stringify(items));return true}catch(e){alert('Safari could not save another background. Try removing an older saved photo or choosing a smaller image.');return false}}
+function renderBackgroundGallery(){const root=document.getElementById('backgroundGallery');if(!root)return;const items=readBackgroundGallery();root.innerHTML='';items.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='background-tile'+(activeGalleryBackground===item.id?' selected':'');b.style.backgroundImage=`url("${item.image}")`;b.onclick=()=>selectGalleryBackground(item.id);const title=document.createElement('b');title.textContent=item.name||`Saved scene ${index+1}`;const hint=document.createElement('small');hint.textContent=activeGalleryBackground===item.id?'Currently selected':'Tap to use this background';const remove=document.createElement('button');remove.type='button';remove.className='bg-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove '+title.textContent);remove.onclick=e=>{e.stopPropagation();if(!confirm('Remove this saved background from your gallery?'))return;const next=readBackgroundGallery().filter(x=>x.id!==item.id);if(writeBackgroundGallery(next)){if(activeGalleryBackground===item.id)useDefaultForest();renderBackgroundGallery()}};b.append(remove,title,hint);root.appendChild(b)});if(items.length<4){const add=document.createElement('button');add.type='button';add.className='background-add';add.innerHTML='<span>＋</span><b>Add a photo</b><small>Choose from Photos or Files</small>';add.onclick=()=>document.getElementById('galleryPhotoInput').click();root.appendChild(add)}const def=document.createElement('button');def.type='button';def.className='background-default';def.innerHTML='<span>❧</span><b>Original forest</b><small>Return to the built-in background</small>';def.onclick=useDefaultForest;root.appendChild(def)}
+function addGalleryBackground(input){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return}if(readBackgroundGallery().length>=4){alert('Your gallery is full. Remove a saved background before adding another.');input.value='';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const image=canvas.toDataURL('image/jpeg',.55),items=readBackgroundGallery(),name=(file.name||'My background').replace(/\.[^.]+$/,'').slice(0,24)||'My background';items.push({id:'bg-'+Date.now(),name,image});if(writeBackgroundGallery(items)){selectGalleryBackground(items[items.length-1].id);renderBackgroundGallery()}input.value=''};img.onerror=()=>alert('That image could not be opened. Try another photo.');img.src=reader.result};reader.readAsDataURL(file)}
+function selectGalleryBackground(id){const item=readBackgroundGallery().find(x=>x.id===id);if(!item)return;data.forestPhoto=item.image;try{localStorage.setItem('botanical2027',JSON.stringify(data));activeGalleryBackground=id;applyForestPhoto();renderBackgroundGallery();toast()}catch(e){alert('This photo is too large for Safari storage. Try a smaller image.')}} 
+function useDefaultForest(){delete data.forestPhoto;try{localStorage.setItem('botanical2027',JSON.stringify(data));activeGalleryBackground='default';document.documentElement.style.removeProperty('--forest-photo');renderBackgroundGallery();toast()}catch(e){alert('Could not update the background on this device.')}}
+
+
+const DOCK_ICON_SETS={botanical:{home:'⌂',care:'✿',habits:'☘︎',calendar:'❧',journal:'✎'},celestial:{home:'✧',care:'☼',habits:'☽',calendar:'☾',journal:'☆'},minimal:{home:'⌂',care:'＋',habits:'✓',calendar:'□',journal:'✎'}};
+const DOCK_DEFAULT_LABELS={home:'Home',care:'Care',habits:'Habits',calendar:'Calendar',journal:'Journal'};
+function applyDockPrefs(){const p=readPersonalPrefs(),icons=p.dockIcons||{},labels=p.dockLabels||{};Object.keys(DOCK_DEFAULT_LABELS).forEach(id=>{const item=document.querySelector('[data-dock="'+id+'"]');if(item){const s=item.querySelector('span'),sm=item.querySelector('small');if(s)s.textContent=icons[id]||DOCK_ICON_SETS.botanical[id];if(sm)sm.textContent=labels[id]||DOCK_DEFAULT_LABELS[id]}const ii=document.querySelector('[data-dock-icon="'+id+'"]'),li=document.querySelector('[data-dock-label="'+id+'"]');if(ii)ii.value=icons[id]||DOCK_ICON_SETS.botanical[id];if(li)li.value=labels[id]||DOCK_DEFAULT_LABELS[id]})}
+function setDockIcon(id,value){const clean=(value||'').trim().slice(0,3)||DOCK_ICON_SETS.botanical[id],p=readPersonalPrefs();updatePrefs({dockIcons:{...(p.dockIcons||{}),[id]:clean}});applyDockPrefs()}
+function setDockLabel(id,value){const clean=(value||'').trim().slice(0,16)||DOCK_DEFAULT_LABELS[id],p=readPersonalPrefs();updatePrefs({dockLabels:{...(p.dockLabels||{}),[id]:clean}});applyDockPrefs()}
+function setDockIconSet(name){const icons=DOCK_ICON_SETS[name]||DOCK_ICON_SETS.botanical;updatePrefs({dockIcons:icons});applyDockPrefs()}
+function resetDockIcons(){updatePrefs({dockIcons:{},dockLabels:{}});applyDockPrefs()}
+
+
+const DOCK_ICON_DEFAULTS={home:'⌂',care:'✿',habits:'☘︎',calendar:'☾',journal:'✎'};
+const DOCK_ICON_PRESETS={botanical:{home:'⌂',care:'❀',habits:'☘︎',calendar:'❧',journal:'✎'},celestial:{home:'⌂',care:'✧',habits:'☾',calendar:'☽',journal:'✦'},minimal:{home:'⌂',care:'·',habits:'♧',calendar:'◐',journal:'✎'}};
+function applyDockSymbols(){const p=readPersonalPrefs(),symbols={...DOCK_ICON_DEFAULTS,...(p.dockSymbols||{})};Object.keys(symbols).forEach(id=>{const b=document.querySelector('.dock-item[data-dock="'+id+'"] span');if(b)b.textContent=symbols[id];const input=document.querySelector('[data-dock-symbol="'+id+'"]');if(input)input.value=symbols[id]})}
+function setDockSymbol(id,value){const clean=(value||'').slice(0,4);const p=readPersonalPrefs(),symbols={...DOCK_ICON_DEFAULTS,...(p.dockSymbols||{}),[id]:clean};updatePrefs({dockSymbols:symbols});applyDockSymbols()}
+function setDockIconPreset(name){updatePrefs({dockSymbols:DOCK_ICON_PRESETS[name]||DOCK_ICON_DEFAULTS});applyDockSymbols()}
+
+
+const WIDGET_DEFAULTS={daily:"Today's plan",calendar:"Your calendar",morning:"Morning ritual",habits:"Habit garden",evening:"Evening ritual",care:"Care reminders",focus:"Monthly focus",note:"Quick note"};
+function applyWidgetPrefs(){const p=readPersonalPrefs(),hidden=p.hiddenWidgets||[],names=p.widgetNames||{};Object.keys(WIDGET_DEFAULTS).forEach(id=>{const card=document.querySelector('#dashboardGrid [data-widget="'+id+'"]');if(card)card.classList.toggle('widget-hidden',hidden.includes(id));const input=document.querySelector('[data-widget-title="'+id+'"]');if(input)input.value=names[id]||WIDGET_DEFAULTS[id];const check=document.querySelector('[data-widget-visible="'+id+'"]');if(check)check.checked=!hidden.includes(id);if(card){const h=card.querySelector('.widget-head h2');if(h)h.textContent=names[id]||WIDGET_DEFAULTS[id]}})}
+function setWidgetVisible(id,visible){const p=readPersonalPrefs(),hidden=new Set(p.hiddenWidgets||[]);if(visible)hidden.delete(id);else hidden.add(id);updatePrefs({hiddenWidgets:Array.from(hidden)});applyWidgetPrefs()}
+function setWidgetTitle(id,value){const clean=(value||'').trim().slice(0,28)||WIDGET_DEFAULTS[id];const p=readPersonalPrefs(),names={...(p.widgetNames||{}),[id]:clean};updatePrefs({widgetNames:names});applyWidgetPrefs()}
+function resetWidgetPersonalization(){updatePrefs({hiddenWidgets:[],widgetNames:{}});applyWidgetPrefs()}
+
 
 document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x.dataset.dock===id));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'})}
 function renderMiniList(key,id,limit){let el=document.getElementById(id);if(!el)return;el.innerHTML='';(data[key]||[]).slice(0,limit).forEach((it,i)=>{let row=document.createElement('label');row.className='habit';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.onchange=()=>{it.done=cb.checked;save();renderHomeWidgets();if(key==='morning')renderList('morning','morning');if(key==='habits')renderList('habits','habitList')};let span=document.createElement('span');span.textContent=it.text;if(it.done)span.style.textDecoration='line-through';row.append(cb,span);el.append(row)});if(!(data[key]||[]).length){let empty=document.createElement('div');empty.className='empty-note';empty.textContent='Add a little something in your tracker.';el.append(empty)}}
@@ -270,5 +595,5 @@ function importBackup(event){let file=event.target.files&&event.target.files[0];
 function editIntentions(){let v=prompt('Write your yearly intentions, separated by ·',data.intentions||'Prioritize myself · Make space for joy · Choose consistency over perfection');if(v!==null){data.intentions=v;document.getElementById('intentions').textContent=v;save()}}
 function clearJournal(){if(confirm('Clear this journal page?')){document.getElementById('journalText').value='';save()}}
 function insertPrompt(q){let el=document.getElementById('journalText');el.value+=(el.value?'\n\n':'')+q+'\n';el.focus();save()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});applyPersonalPrefs(readPersonalPrefs());init();
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});applyPersonalPrefs(readPersonalPrefs());init();applyWidgetPrefs();applyDockPrefs();applyNavigationStudio();renderBackgroundGallery();renderCustomWidgets();applyDockSymbols();
 </script></body></html>
