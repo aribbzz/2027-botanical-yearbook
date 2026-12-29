@@ -213,6 +213,18 @@ body.theme-forest-lilac .progress span{background:linear-gradient(90deg,#88b99a,
 .custom-widget-card .custom-widget-tools button:disabled{opacity:.3}
 @media(max-width:600px){.custom-widget-card{padding:16px}}
 
+
+/* V17 — accessible, independently controlled text highlight tone */
+:root{--user-text-accent:#c9b9e8}
+body .widget-kicker,body .eyebrow,body .layout-kicker,
+body .glass-card h2,body .card h2,body .dash-hero h2 em{
+  color:var(--user-text-accent);
+}
+#textTonePicker{border:1px solid #a995ca66;border-radius:9px;background:#10251c;color:#eee9df;padding:8px 10px}
+.setting-hint{font-size:11px;color:#aebcaf;margin:7px 0 0;line-height:1.45}
+.custom-widget-manager-row select{touch-action:manipulation;min-height:36px}
+.custom-widget-manager-row button{touch-action:manipulation;min-height:36px}
+
 </style>
 </head>
 <body><main class="shell">
@@ -298,6 +310,12 @@ body.theme-forest-lilac .progress span{background:linear-gradient(90deg,#88b99a,
       <h2>Accent color</h2><p>Pick the little highlight color used across buttons and details.</p>
       <div class="setting-line"><label for="accentPicker">Your accent</label><input id="accentPicker" type="color" value="#91b99b" oninput="setCustomAccent(this.value)"></div>
       <button type="button" class="smallbtn" onclick="resetAccent()">Reset accent</button>
+      <div class="setting-line" style="margin-top:14px"><label for="textTonePicker">Heading & text highlight</label>
+        <select id="textTonePicker" onchange="setTextTone(this.value)" style="max-width:160px">
+          <option value="lilac">Soft lilac</option><option value="sage">Botanical sage</option><option value="cream">Warm cream</option><option value="rose">Dusty rose</option>
+        </select>
+      </div>
+      <p class="setting-hint">Changes heading highlights and small labels without recoloring your main text.</p>
     </div>
     <div class="card">
       <h2>Reading comfort</h2><p>Make the interface a little smaller or roomier.</p>
@@ -448,10 +466,11 @@ const PERSONAL_PREFS_KEY='botanical2027Preferences';
 const themePresets={forest:{theme:'forest',accent:'#91b99b'},moon:{theme:'moon',accent:'#a99bc9'},rose:{theme:'rose',accent:'#c49a9e'},forestLilac:{theme:'forestLilac',accent:'#b7a4d4'}};
 function readPersonalPrefs(){try{return JSON.parse(localStorage.getItem(PERSONAL_PREFS_KEY)||'{}')}catch(e){return {}}}
 function savePersonalPrefs(p){try{localStorage.setItem(PERSONAL_PREFS_KEY,JSON.stringify(p))}catch(e){}}
-function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel');if(accent)accent.value=p.accent||themePresets[theme].accent;if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Subtle',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
+function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);const textTones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-text-accent',textTones[p.textTone||'lilac']);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel'),tone=document.getElementById('textTonePicker');if(accent)accent.value=p.accent||themePresets[theme].accent;if(tone)tone.value=p.textTone||'lilac';if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Subtle',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
 function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};savePersonalPrefs(p);applyPersonalPrefs(p)}
 function setThemePreset(theme){const p=themePresets[theme]||themePresets.forest;updatePrefs(p)}
 function setCustomAccent(accent){updatePrefs({accent})}
+function setTextTone(textTone){updatePrefs({textTone});toast()}
 function resetAccent(){const p=readPersonalPrefs(),theme=p.theme||'forest';updatePrefs({accent:themePresets[theme].accent});}
 function setFontScale(value){updatePrefs({fontScale:Number(value)})}
 function setGlassLevel(value){updatePrefs({glass:Number(value)})}
@@ -489,7 +508,7 @@ function moveCustomWidget(id,direction){
 function setCustomWidgetAccent(id,accent){
  if(!CUSTOM_WIDGET_ACCENTS[accent])return;
  const items=readCustomWidgets(),target=items.find(w=>w.id===id);
- if(target){target.accent=accent;if(writeCustomWidgets(items))renderCustomWidgets()}
+ if(target){target.accent=accent;if(writeCustomWidgets(items)){const card=document.querySelector('[data-custom-widget="'+id+'"]');if(card){const c=CUSTOM_WIDGET_ACCENTS[accent];card.style.setProperty('--cw-accent',c.color);card.style.setProperty('--cw-soft',c.color+'20');const tag=card.querySelector('.custom-widget-tools small');if(tag)tag.textContent=c.label+' accent'}toast()}}
 }
 function renderCustomWidgets(){
  const grid=document.getElementById('customWidgetGrid'),manager=document.getElementById('customWidgetManager');
@@ -536,7 +555,7 @@ function renderCustomWidgets(){
   const managerControls=document.createElement('div');managerControls.className='manager-controls';
   const select=document.createElement('select');select.setAttribute('aria-label','Accent color for '+w.title);
   Object.entries(CUSTOM_WIDGET_ACCENTS).forEach(([key,value])=>{const option=document.createElement('option');option.value=key;option.textContent=value.label;if((w.accent||'lilac')===key)option.selected=true;select.append(option)});
-  select.onchange=()=>setCustomWidgetAccent(w.id,select.value);
+  select.addEventListener('input',()=>setCustomWidgetAccent(w.id,select.value));select.addEventListener('change',()=>setCustomWidgetAccent(w.id,select.value));
   const del=document.createElement('button');del.type='button';del.textContent='Delete';
   del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id));renderCustomWidgets()}};
   managerControls.append(select,del);row.append(name,managerControls);manager.append(row)
