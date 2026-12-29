@@ -246,7 +246,17 @@ body.theme-forest-lilac .glass-card h2,body.theme-forest-lilac .card h2{
   outline:2px solid var(--user-text-accent);outline-offset:3px
 }
 
-</style>
+
+.appearance-savebar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0 18px;padding:12px 15px;border:1px solid var(--user-accent,#91b99b);border-radius:16px;background:rgba(16,35,28,.48)}
+.appearance-savebar span{font-size:13px;color:var(--muted);line-height:1.4}
+.appearance-save{min-height:46px;padding:10px 20px;font-size:14px;font-weight:700;touch-action:manipulation}
+.ipad-range{height:42px;min-height:42px;cursor:pointer;touch-action:pan-y;accent-color:#b7a4d4}
+.ipad-range::-webkit-slider-thumb{width:25px;height:25px}
+.ipad-range::-moz-range-thumb{width:25px;height:25px}
+.theme-choice{min-height:112px;touch-action:manipulation}
+.theme-choice:focus-visible,.appearance-save:focus-visible{outline:3px solid #eee4cf;outline-offset:3px}
+@media(max-width:700px){.appearance-savebar{align-items:stretch}.appearance-save{width:100%}.ipad-range{height:48px;min-height:48px}}
+\n</style>
 </head>
 <body><main class="shell">
 <header class="top"><div><div class="eyebrow">A little space to grow · 2027</div><h1>Botanical<br>Yearbook</h1><div class="subtitle">a year of becoming, gently.</div></div><div class="moon" aria-hidden="true">☾ ✧</div></header>
@@ -258,7 +268,7 @@ body.theme-forest-lilac .glass-card h2,body.theme-forest-lilac .card h2{
 </div>
 <div class="layout-toolbar">
   <div><span class="layout-kicker">MAKE THIS SPACE YOURS</span><span class="layout-hint" id="layoutHint">Your dashboard, arranged your way.</span></div>
-  <button type="button" class="glass-btn" id="layoutToggle" onclick="toggleLayoutMode()">↕ Arrange widgets</button>
+  <button type="button" class="glass-btn" id="layoutToggle" onclick="toggleLayoutMode()">⇅ Arrange widgets</button>
 </div>
 <div class="dashboard-grid" id="dashboardGrid">
   <div id="customWidgetGrid" class="custom-widget-grid"></div>
@@ -316,7 +326,7 @@ body.theme-forest-lilac .glass-card h2,body.theme-forest-lilac .card h2{
 <section id="settings" class="section">
   <div class="eyebrow">Your space · your rules</div>
   <h2 style="font:normal 29px Georgia;margin:6px 0 6px">Personalize your yearbook</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Tune the look and feel until this little corner feels like yours. Your choices save on this device.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>
+  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Tune the look and feel until this little corner feels like yours. Your choices save on this device.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>\n  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" class="smallbtn appearance-save" onclick="saveAppearanceSettings()">Save appearance</button></div>
   <div class="cards settings-grid">
     <div class="card full">
       <h2>Atmosphere</h2><p>Choose a starting mood. You can still fine-tune the accent color below.</p>
@@ -339,11 +349,11 @@ body.theme-forest-lilac .glass-card h2,body.theme-forest-lilac .card h2{
       <p class="setting-hint">Changes heading highlights and small labels without recoloring your main text.</p>
     </div>
     <div class="card">
-      <h2>Reading comfort</h2><p>Make the interface a little smaller or roomier.</p>
+      <h2>Reading comfort</h2><p>Fine-tune text and the glass-card finish for your screen.</p>
       <div class="setting-line"><label for="fontScale">Text size</label><output id="fontScaleValue">100%</output></div>
-      <input id="fontScale" type="range" min="90" max="120" step="5" value="100" oninput="setFontScale(this.value)" style="width:100%;accent-color:#9bbda3">
-      <div class="setting-line" style="margin-top:16px"><label for="glassLevel">Glass opacity</label><output id="glassLevelValue">Balanced</output></div>
-      <input id="glassLevel" type="range" min="1" max="3" step="1" value="2" oninput="setGlassLevel(this.value)" style="width:100%;accent-color:#9bbda3">
+      <input id="fontScale" class="ipad-range" aria-label="Text size" type="range" min="90" max="120" step="5" value="100" oninput="setFontScale(this.value)" style="width:100%;accent-color:#b7a4d4">
+      <div class="setting-line" style="margin-top:16px"><label for="glassLevel">Card glass effect</label><output id="glassLevelValue">Balanced</output></div>
+      <input id="glassLevel" class="ipad-range" aria-label="Card glass effect: clearer to frosted" type="range" min="1" max="3" step="1" value="2" oninput="setGlassLevel(this.value)" style="width:100%;accent-color:#b7a4d4">
     </div>
     <div class="card">
       <h2>Display preferences</h2><p>Small comforts for how the app behaves.</p>
@@ -443,7 +453,7 @@ let data={};
 let layoutEditing=false;
 function getWidgetOrder(){return Array.from(document.querySelectorAll('#dashboardGrid>[data-widget]')).map(el=>el.dataset.widget)}
 function applyWidgetOrder(order){const grid=document.getElementById('dashboardGrid');if(!grid)return;const cards=Array.from(grid.querySelectorAll(':scope>[data-widget]'));const byId=Object.fromEntries(cards.map(el=>[el.dataset.widget,el]));order.forEach(id=>{if(byId[id])grid.appendChild(byId[id])});}
-function toggleLayoutMode(){layoutEditing=!layoutEditing;const grid=document.getElementById('dashboardGrid'),btn=document.getElementById('layoutToggle'),hint=document.getElementById('layoutHint');grid.classList.toggle('layout-editing',layoutEditing);btn.textContent=layoutEditing?'✓ Done arranging':'↕ Arrange widgets';hint.textContent=layoutEditing?'Use the arrows to move cards up or down.':'Your dashboard, arranged your way.';updateMoveButtons()}
+function toggleLayoutMode(){layoutEditing=!layoutEditing;const grid=document.getElementById('dashboardGrid'),btn=document.getElementById('layoutToggle'),hint=document.getElementById('layoutHint');grid.classList.toggle('layout-editing',layoutEditing);btn.textContent=layoutEditing?'✓ Done arranging':'⇅ Arrange widgets';hint.textContent=layoutEditing?'Use the arrows to move cards up or down.':'Your dashboard, arranged your way.';updateMoveButtons()}
 function moveWidget(button,direction){const card=button.closest('[data-widget]'),grid=document.getElementById('dashboardGrid'),cards=Array.from(grid.querySelectorAll(':scope>[data-widget]')),index=cards.indexOf(card),target=index+direction;if(target<0||target>=cards.length)return;const other=cards[target];if(direction<0)grid.insertBefore(card,other);else grid.insertBefore(other,card);try{localStorage.setItem('botanical2027WidgetOrder',JSON.stringify(getWidgetOrder()))}catch(e){}updateMoveButtons()}
 function updateMoveButtons(){const cards=Array.from(document.querySelectorAll('#dashboardGrid>[data-widget]'));cards.forEach((card,i)=>{const buttons=card.querySelectorAll('.move-controls button');if(buttons.length===2){buttons[0].disabled=i===0;buttons[1].disabled=i===cards.length-1}})}
 
@@ -470,14 +480,19 @@ const PERSONAL_PREFS_KEY='botanical2027Preferences';
 const themePresets={forest:{theme:'forest',accent:'#91b99b'},moon:{theme:'moon',accent:'#a99bc9'},rose:{theme:'rose',accent:'#c49a9e'},forestLilac:{theme:'forestLilac',accent:'#b7a4d4'}};
 function readPersonalPrefs(){try{return JSON.parse(localStorage.getItem(PERSONAL_PREFS_KEY)||'{}')}catch(e){return {}}}
 function savePersonalPrefs(p){try{localStorage.setItem(PERSONAL_PREFS_KEY,JSON.stringify(p))}catch(e){}}
-function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);const textTones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-text-accent',textTones[p.textTone||'lilac']);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel'),tone=document.getElementById('textTonePicker');if(accent)accent.value=p.accent||themePresets[theme].accent;if(tone)tone.value=p.textTone||'lilac';if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const motion=document.getElementById('reduceMotion'),welcome=document.getElementById('showWelcome'),dock=document.getElementById('showDock');if(motion)motion.checked=!!p.reduceMotion;if(welcome)welcome.checked=p.showWelcome!==false;if(dock)dock.checked=p.showDock!==false;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Subtle',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
-function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};savePersonalPrefs(p);applyPersonalPrefs(p);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Saved on this device';}
-function setThemePreset(theme){const p=themePresets[theme]||themePresets.forest;updatePrefs(p)}
-function setCustomAccent(accent){updatePrefs({accent})}
-function setTextTone(textTone){updatePrefs({textTone});toast()}
-function resetAccent(){const p=readPersonalPrefs(),theme=p.theme||'forest';updatePrefs({accent:themePresets[theme].accent});}
-function setFontScale(value){updatePrefs({fontScale:Number(value)})}
-function setGlassLevel(value){updatePrefs({glass:Number(value)})}
+function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');if(theme==='moon')document.body.classList.add('theme-moon');if(theme==='rose')document.body.classList.add('theme-rose');if(theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);const textTones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-text-accent',textTones[p.textTone||'lilac']);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel'),tone=document.getElementById('textTonePicker');if(accent)accent.value=p.accent||themePresets[theme].accent;if(tone)tone.value=p.textTone||'lilac';if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const motion=document.getElementById('reduceMotion'),welcome=document.getElementById('showWelcome'),dock=document.getElementById('showDock');if(motion)motion.checked=!!p.reduceMotion;if(welcome)welcome.checked=p.showWelcome!==false;if(dock)dock.checked=p.showDock!==false;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Clearer',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
+let appearanceDraft=null;
+function currentAppearance(){const p=readPersonalPrefs();return {theme:p.theme||'forest',accent:p.accent||themePresets[p.theme||'forest'].accent,textTone:p.textTone||'lilac',fontScale:p.fontScale||100,glass:p.glass||2}}
+function markAppearancePending(){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Previewing changes · tap Save appearance to keep them';}
+function previewAppearance(patch){appearanceDraft={...(appearanceDraft||currentAppearance()),...patch};const p=appearanceDraft;const theme=themePresets[p.theme]||themePresets.forest;document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac','glass-soft','glass-strong');if(p.theme==='moon')document.body.classList.add('theme-moon');if(p.theme==='rose')document.body.classList.add('theme-rose');if(p.theme==='forestLilac')document.body.classList.add('theme-forest-lilac');if(Number(p.glass)===1)document.body.classList.add('glass-soft');if(Number(p.glass)===3)document.body.classList.add('glass-strong');const tones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-accent',p.accent||theme.accent);document.documentElement.style.setProperty('--user-text-accent',tones[p.textTone]||tones.lilac);document.documentElement.style.setProperty('--user-font-scale',(Number(p.fontScale)||100)/100);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===p.theme));const a=document.getElementById('accentPicker'),t=document.getElementById('textTonePicker'),f=document.getElementById('fontScale'),g=document.getElementById('glassLevel');if(a)a.value=p.accent||theme.accent;if(t)t.value=p.textTone;if(f)f.value=p.fontScale;if(g)g.value=p.glass;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=p.fontScale+'%';if(gv)gv.textContent=({1:'Clearer',2:'Balanced',3:'Frosted'})[p.glass]||'Balanced';markAppearancePending();}
+function saveAppearanceSettings(){const p=appearanceDraft||currentAppearance();const saved={...readPersonalPrefs(),...p};savePersonalPrefs(saved);appearanceDraft=null;applyPersonalPrefs(saved);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Appearance saved on this iPad';if(typeof toast==='function')toast('Appearance saved');}
+function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};savePersonalPrefs(p);applyPersonalPrefs(p);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Saved on this iPad';}
+function setThemePreset(theme){const p=themePresets[theme]||themePresets.forest;previewAppearance(p)}
+function setCustomAccent(accent){previewAppearance({accent})}
+function setTextTone(textTone){previewAppearance({textTone})}
+function resetAccent(){const p=appearanceDraft||currentAppearance();const theme=p.theme||'forest';previewAppearance({accent:themePresets[theme].accent})}
+function setFontScale(value){previewAppearance({fontScale:Number(value)})}
+function setGlassLevel(value){previewAppearance({glass:Number(value)})}
 function setReduceMotion(value){updatePrefs({reduceMotion:!!value})}
 function setWelcomeVisible(value){updatePrefs({showWelcome:!!value})}
 function setDockVisible(value){updatePrefs({showDock:!!value})}
