@@ -271,6 +271,16 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
 .theme-choice.selected:after{content:"✓";position:absolute;right:12px;top:10px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--user-accent,#b7a4d4);color:#14231b;font-weight:900}
 .theme-choice{position:relative;min-height:116px;width:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,185,232,.22);user-select:none}
 
+
+/* V23 theme picker: large, unmistakable iPad touch targets */
+.theme-choices{gap:14px}
+.theme-choice{min-height:128px;padding:14px;border-width:1.5px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(201,185,232,.24)}
+.theme-choice .theme-swatch{height:52px}
+.theme-choice.selected{outline:3px solid var(--user-accent,#91b99b)!important;outline-offset:3px;background:rgba(255,255,255,.14)!important}
+.theme-choice.selected:after{content:"✓";position:absolute;right:13px;top:13px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:var(--user-accent,#91b99b);color:#17231c;font-size:16px;font-weight:800}
+.appearance-save{min-height:52px;min-width:180px;font-size:15px}
+@media(max-width:700px){.theme-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-choice{min-height:120px}}
+
 </style>
 </head>
 <body><main class="shell">
@@ -341,10 +351,10 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
 <section id="settings" class="section">
   <div class="eyebrow">Your space · your rules</div>
   <h2 style="font:normal 29px Georgia;margin:6px 0 6px">Personalize your yearbook</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Tune the look and feel until this little corner feels like yours. Your choices save on this device.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>\n  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" class="smallbtn appearance-save" onclick="saveAppearanceSettings()">Save appearance</button></div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Tune the look and feel until this little corner feels like yours. Your choices save on this device.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>\n  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" id="botanicalThemeSave" class="smallbtn appearance-save">Save appearance</button></div>
   <div class="cards settings-grid">
     <div class="card full">
-      <h2>Atmosphere</h2><p>Choose a starting mood. You can still fine-tune the accent color below.</p>
+      <h2>Atmosphere</h2><p>Tap a look to preview it across your yearbook. Save when you love it.</p>
       <div class="theme-choices">
         <button type="button" class="theme-choice" data-theme-choice="forest"><span class="theme-swatch forest-swatch"></span><b>Emerald forest</b><small>Deep green · botanical glass</small></button>
         <button type="button" class="theme-choice" data-theme-choice="moon"><span class="theme-swatch moon-swatch"></span><b>Moonlit lavender</b><small>Dusky plum · silver sage</small></button>
@@ -651,32 +661,152 @@ function clearJournal(){if(confirm('Clear this journal page?')){document.getElem
 function insertPrompt(q){let el=document.getElementById('journalText');el.value+=(el.value?'\n\n':'')+q+'\n';el.focus();save()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});applyPersonalPrefs(readPersonalPrefs());init();applyPersonalPrefs(readPersonalPrefs());applyWidgetPrefs();applyDockPrefs();applyNavigationStudio();renderBackgroundGallery();renderCustomWidgets();applyDockSymbols();
 
-/* V22: single delegated theme handler for reliable iPad Safari taps */
-(function installThemePicker(){
-  function handleThemeTap(event){
-    const target=event.target;
-    const button=target&&target.closest?target.closest('button[data-theme-choice]'):null;
-    if(!button)return;
-    event.preventDefault();
-    event.stopPropagation();
-    const theme=button.getAttribute('data-theme-choice');
-    try{
-      setThemePreset(theme);
-      document.querySelectorAll('button[data-theme-choice]').forEach(function(item){
-        const active=item===button;
-        item.classList.toggle('selected',active);
-        item.setAttribute('aria-pressed',active?'true':'false');
-      });
-      const title=button.querySelector('b');
-      const status=document.getElementById('settingsSaveStatus');
-      if(status)status.textContent='Previewing '+(title?title.textContent:'selected theme')+' · tap Save appearance to keep it';
-    }catch(error){
-      const status=document.getElementById('settingsSaveStatus');
-      if(status)status.textContent='Theme preview could not be applied. Please try again.';
-      console.error('Theme selection error:',error);
+</script>
+<script>
+/* Botanical Yearbook V23 — isolated appearance engine.
+   Deliberately independent of the legacy settings functions. */
+(function () {
+  'use strict';
+  var KEY = 'botanical2027Preferences';
+  var activeTheme = 'forest';
+  var pendingTheme = null;
+
+  var palettes = {
+    forest: {
+      accent:'#91b99b', text:'#dce9d9',
+      cardTop:'rgba(22,48,37,.91)', cardBottom:'rgba(10,27,20,.96)',
+      border:'rgba(169,196,165,.48)', heroTop:'rgba(16,39,29,.91)',
+      heroBottom:'rgba(8,24,18,.94)', pageTint:'rgba(15,38,28,.18)'
+    },
+    moon: {
+      accent:'#b7a4d4', text:'#ded2f3',
+      cardTop:'rgba(49,40,68,.94)', cardBottom:'rgba(20,22,35,.97)',
+      border:'rgba(190,174,224,.68)', heroTop:'rgba(48,37,68,.94)',
+      heroBottom:'rgba(20,22,35,.96)', pageTint:'rgba(44,33,62,.34)'
+    },
+    rose: {
+      accent:'#d6a5b4', text:'#f0cbd2',
+      cardTop:'rgba(70,44,52,.94)', cardBottom:'rgba(31,24,31,.97)',
+      border:'rgba(222,174,184,.68)', heroTop:'rgba(67,42,51,.94)',
+      heroBottom:'rgba(30,23,30,.96)', pageTint:'rgba(63,35,47,.32)'
+    },
+    forestLilac: {
+      accent:'#b7a4d4', text:'#d8c9ef',
+      cardTop:'rgba(23,49,38,.94)', cardBottom:'rgba(12,27,22,.97)',
+      border:'rgba(185,163,220,.68)', heroTop:'rgba(17,43,32,.94)',
+      heroBottom:'rgba(9,26,20,.96)', pageTint:'rgba(35,27,54,.12)'
+    }
+  };
+
+  function readPrefs() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) || {} : {};
+    } catch (e) { return {}; }
+  }
+
+  function status(message, isError) {
+    var el = document.getElementById('settingsSaveStatus');
+    if (el) {
+      el.textContent = message;
+      el.style.color = isError ? '#ffd0d0' : '#d7e9d8';
     }
   }
-  document.addEventListener('click',handleThemeTap,true);
-})();
 
-</script></body></html>
+  function markSelected(theme) {
+    var buttons = document.querySelectorAll('button[data-theme-choice]');
+    buttons.forEach(function (button) {
+      var selected = button.getAttribute('data-theme-choice') === theme;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  }
+
+  function paint(theme) {
+    var p = palettes[theme] || palettes.forest;
+    var root = document.documentElement;
+    var body = document.body;
+    body.setAttribute('data-botanical-theme', theme);
+    root.style.setProperty('--user-accent', p.accent);
+    root.style.setProperty('--user-text-accent', p.text);
+    root.style.setProperty('--theme-card-top', p.cardTop);
+    root.style.setProperty('--theme-card-bottom', p.cardBottom);
+    root.style.setProperty('--theme-card-border', p.border);
+    root.style.setProperty('--theme-hero-top', p.heroTop);
+    root.style.setProperty('--theme-hero-bottom', p.heroBottom);
+    root.style.setProperty('--theme-page-tint', p.pageTint);
+
+    // Apply directly to visible surfaces so older theme CSS cannot mask the preview.
+    document.querySelectorAll('.card, .glass-card').forEach(function (card) {
+      card.style.setProperty('background',
+        'linear-gradient(145deg,' + p.cardTop + ',' + p.cardBottom + ')', 'important');
+      card.style.setProperty('border-color', p.border, 'important');
+    });
+    document.querySelectorAll('.dash-hero').forEach(function (hero) {
+      hero.style.setProperty('background-image',
+        'linear-gradient(105deg,' + p.heroTop + ',' + p.heroBottom + '),var(--hero-photo,transparent)',
+        'important');
+      hero.style.setProperty('border-color', p.border, 'important');
+    });
+    document.querySelectorAll('.nav button.active, .quick-dock .dock-item.active').forEach(function (item) {
+      item.style.setProperty('background-color', p.accent + '35', 'important');
+      item.style.setProperty('border-color', p.accent, 'important');
+    });
+    markSelected(theme);
+    activeTheme = theme;
+  }
+
+  function preview(theme) {
+    if (!palettes[theme]) return;
+    pendingTheme = theme;
+    paint(theme);
+    var button = document.querySelector('button[data-theme-choice="' + theme + '"]');
+    var label = button && button.querySelector('b');
+    status('Previewing ' + (label ? label.textContent : theme) +
+      '. Tap “Save appearance” to keep this look.');
+  }
+
+  function save() {
+    var theme = pendingTheme || activeTheme;
+    var prefs = readPrefs();
+    prefs.theme = theme;
+    prefs.accent = palettes[theme].accent;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(prefs));
+      activeTheme = theme;
+      pendingTheme = null;
+      status('Saved on this iPad. Your theme will return when you reopen the yearbook.');
+    } catch (e) {
+      status('Could not save on this iPad. Check Safari storage settings and try again.', true);
+    }
+  }
+
+  function init() {
+    var prefs = readPrefs();
+    var savedTheme = palettes[prefs.theme] ? prefs.theme : 'forest';
+    // Attach direct listeners to each real button, not inline handlers or bubbling ancestors.
+    document.querySelectorAll('button[data-theme-choice]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        preview(button.getAttribute('data-theme-choice'));
+      }, { passive:false });
+    });
+    var saveButton = document.getElementById('botanicalThemeSave');
+    if (saveButton) {
+      saveButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        save();
+      });
+    }
+    paint(savedTheme);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once:true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body></html>
