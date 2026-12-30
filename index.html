@@ -422,11 +422,16 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
 <section id="settings" class="section">
   <div class="eyebrow">Your space · your rules</div>
   <h2 style="font:normal 29px Georgia;margin:6px 0 6px">Personalize your yearbook</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Personalize the look, dashboard, shortcuts, and navigation. Changes save on this iPad, with a status message when they do.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>
-  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" id="botanicalThemeSave" class="smallbtn appearance-save">Save appearance</button></div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">A few dependable controls to make your yearbook feel right. Changes are saved on this iPad.</p>
+  <p id="settingsSaveStatus" class="settings-note" aria-live="polite">Choose a look, adjust your reading comfort, and save.</p>
+  <div class="appearance-savebar">
+    <span>Theme and reading changes are previews until you save.</span>
+    <button type="button" id="botanicalThemeSave" class="smallbtn appearance-save">Save appearance</button>
+  </div>
   <div class="cards settings-grid">
     <div class="card full">
-      <h2>Atmosphere</h2><p>Tap a look to preview it across your yearbook. Save when you love it.</p>
+      <h2>Atmosphere</h2>
+      <p>Choose the overall mood of your yearbook.</p>
       <div class="theme-choices">
         <button type="button" class="theme-choice" data-theme-choice="forest"><span class="theme-swatch forest-swatch"></span><b>Emerald forest</b><small>Deep green · botanical glass</small></button>
         <button type="button" class="theme-choice" data-theme-choice="moon"><span class="theme-swatch moon-swatch"></span><b>Moonlit lavender</b><small>Dusky plum · silver sage</small></button>
@@ -435,102 +440,29 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
       </div>
     </div>
     <div class="card">
-      <h2>Accent color</h2><p>Pick the little highlight color used across buttons and details.</p>
-      <div class="setting-line"><label for="accentPicker">Your accent</label><input id="accentPicker" type="color" value="#91b99b" data-setting-action="accent"></div>
-      <button type="button" class="smallbtn" data-setting-action="reset-accent">Reset accent</button>
-      <div class="setting-line" style="margin-top:14px"><label for="textTonePicker">Heading & text highlight</label>
-        <select id="textTonePicker" data-setting-action="text-tone" style="max-width:160px">
-          <option value="lilac">Soft lilac</option><option value="sage">Botanical sage</option><option value="cream">Warm cream</option><option value="rose">Dusty rose</option>
-        </select>
-      </div>
-      <p class="setting-hint">Changes heading highlights and small labels without recoloring your main text.</p>
-    </div>
-    <div class="card">
-      <h2>Reading comfort</h2><p>Fine-tune text and the glass-card finish for your screen.</p>
+      <h2>Reading comfort</h2>
+      <p>Adjust text size and the glass-card finish.</p>
       <div class="setting-line"><label for="fontScale">Text size</label><output id="fontScaleValue">100%</output></div>
       <input id="fontScale" class="ipad-range" aria-label="Text size, 90 to 120 percent" type="range" min="90" max="120" step="5" value="100" data-setting-action="font-scale" style="width:100%;accent-color:#b7a4d4">
       <div class="setting-line" style="margin-top:16px"><label for="glassLevel">Card glass effect</label><output id="glassLevelValue">Balanced</output></div>
       <input id="glassLevel" class="ipad-range" aria-label="Card glass effect: clearer, balanced, or frosted" type="range" min="1" max="3" step="1" value="2" data-setting-action="glass-level" style="width:100%;accent-color:#b7a4d4">
     </div>
     <div class="card">
-      <h2>Display preferences</h2><p>Small comforts for how the app behaves.</p>
+      <h2>Display preferences</h2>
+      <p>Simple comforts for how the yearbook behaves.</p>
       <label class="setting-toggle"><input id="reduceMotion" type="checkbox" data-setting-action="reduce-motion"> Reduce animations</label>
       <label class="setting-toggle"><input id="showWelcome" type="checkbox" checked data-setting-action="show-welcome"> Show the welcome banner</label>
       <label class="setting-toggle"><input id="showDock" type="checkbox" checked data-setting-action="show-dock"> Show the floating shortcut dock</label>
     </div>
     <div class="card full">
-      <h2>Your dashboard widgets</h2>
-      <p>Choose which cards appear on Home, and give them names that feel more like you.</p>
-      <div id="widgetPersonalizer" class="widget-personalizer">
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="daily" checked data-setting-action="widget-visible" data-setting-id="daily"><span>Today's plan</span></label><input aria-label="Rename today's plan widget" data-widget-title="daily" value="Today's plan" maxlength="28" data-setting-action="widget-title" data-setting-id="daily"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="calendar" checked data-setting-action="widget-visible" data-setting-id="calendar"><span>Calendar</span></label><input aria-label="Rename calendar widget" data-widget-title="calendar" value="Your calendar" maxlength="28" data-setting-action="widget-title" data-setting-id="calendar"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="morning" checked data-setting-action="widget-visible" data-setting-id="morning"><span>Morning ritual</span></label><input aria-label="Rename morning ritual widget" data-widget-title="morning" value="Morning ritual" maxlength="28" data-setting-action="widget-title" data-setting-id="morning"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="habits" checked data-setting-action="widget-visible" data-setting-id="habits"><span>Habit garden</span></label><input aria-label="Rename habit widget" data-widget-title="habits" value="Habit garden" maxlength="28" data-setting-action="widget-title" data-setting-id="habits"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="evening" checked data-setting-action="widget-visible" data-setting-id="evening"><span>Evening ritual</span></label><input aria-label="Rename evening ritual widget" data-widget-title="evening" value="Evening ritual" maxlength="28" data-setting-action="widget-title" data-setting-id="evening"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="care" checked data-setting-action="widget-visible" data-setting-id="care"><span>Care reminders</span></label><input aria-label="Rename care reminders widget" data-widget-title="care" value="Care reminders" maxlength="28" data-setting-action="widget-title" data-setting-id="care"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="focus" checked data-setting-action="widget-visible" data-setting-id="focus"><span>Monthly focus</span></label><input aria-label="Rename monthly focus widget" data-widget-title="focus" value="Monthly focus" maxlength="28" data-setting-action="widget-title" data-setting-id="focus"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="note" checked data-setting-action="widget-visible" data-setting-id="note"><span>Quick note</span></label><input aria-label="Rename quick note widget" data-widget-title="note" value="Quick note" maxlength="28" data-setting-action="widget-title" data-setting-id="note"></div>
-      </div>
-      <button type="button" class="smallbtn" data-setting-action="reset-widgets">Reset widget names & visibility</button>
-    </div>
-    <div class="card full">
-      <h2>Shortcut icon studio</h2>
-      <p>Choose a symbol set for your floating dock, then fine-tune each shortcut. These are text glyphs, not emoji.</p>
-      <div class="icon-set-row">
-        <button type="button" class="smallbtn" data-setting-action="dock-set-botanical">❧ Botanical</button>
-        <button type="button" class="smallbtn" data-setting-action="dock-set-celestial">☾ Celestial</button>
-        <button type="button" class="smallbtn" data-setting-action="dock-set-minimal">⌂ Minimal</button>
-      </div>
-      <div class="dock-editor">
-        <label><span>Home</span><input maxlength="3" data-dock-icon="home" value="⌂" aria-label="Home shortcut symbol" data-setting-action="dock-icon" data-setting-id="home"><input maxlength="16" data-dock-label="home" value="Home" aria-label="Home shortcut label" data-setting-action="dock-label" data-setting-id="home"></label>
-        <label><span>Care</span><input maxlength="3" data-dock-icon="care" value="✿" aria-label="Care shortcut symbol" data-setting-action="dock-icon" data-setting-id="care"><input maxlength="16" data-dock-label="care" value="Care" aria-label="Care shortcut label" data-setting-action="dock-label" data-setting-id="care"></label>
-        <label><span>Habits</span><input maxlength="3" data-dock-icon="habits" value="☘︎" aria-label="Habits shortcut symbol" data-setting-action="dock-icon" data-setting-id="habits"><input maxlength="16" data-dock-label="habits" value="Habits" aria-label="Habits shortcut label" data-setting-action="dock-label" data-setting-id="habits"></label>
-        <label><span>Calendar</span><input maxlength="3" data-dock-icon="calendar" value="☾" aria-label="Calendar shortcut symbol" data-setting-action="dock-icon" data-setting-id="calendar"><input maxlength="16" data-dock-label="calendar" value="Calendar" aria-label="Calendar shortcut label" data-setting-action="dock-label" data-setting-id="calendar"></label>
-        <label><span>Journal</span><input maxlength="3" data-dock-icon="journal" value="✎" aria-label="Journal shortcut symbol" data-setting-action="dock-icon" data-setting-id="journal"><input maxlength="16" data-dock-label="journal" value="Journal" aria-label="Journal shortcut label" data-setting-action="dock-label" data-setting-id="journal"></label>
-      </div>
-      <p class="settings-note">Tip: try symbols like ✧, ❀, ☽, ♡, ❦, ✎, or ⌂.</p>
-      <button type="button" class="smallbtn" data-setting-action="reset-dock">Restore original shortcut icons</button>
-    </div>
-    <div class="card full">
-      <h2>Background gallery</h2>
-      <p>Save a few favorite scenes and switch the forest atmosphere whenever the mood changes. Your current hero photo and planner content stay separate.</p>
-      <div class="background-gallery" id="backgroundGallery">
-        <button type="button" class="background-add" data-setting-action="gallery-add"><span>＋</span><b>Add a photo</b><small>Choose from Photos or Files</small></button>
-        <button type="button" class="background-default" data-setting-action="gallery-default"><span>❧</span><b>Original forest</b><small>Return to the built-in background</small></button>
-      </div>
-      <input id="galleryPhotoInput" type="file" accept="image/*" hidden data-setting-action="gallery-file">
-      <p class="settings-note">Up to 4 saved photos. Images are compressed and stored on this device. If Safari storage is cleared, saved gallery photos may be lost, so keep originals in Photos.</p>
-    </div>
-    <div class="card full">
-      <h2>Navigation studio</h2>
-      <p>Choose which sections appear in your top navigation, and personalize their text symbols and labels. Home and Settings always stay available.</p>
-      <div class="navigation-editor" id="navigationEditor">
-        <div class="navigation-setting"><span class="nav-setting-name">Self care</span><input data-nav-icon="care" value="✿" maxlength="3" aria-label="Self care icon" data-setting-action="nav-icon" data-setting-id="care"><input data-nav-label="care" value="Self care" maxlength="18" aria-label="Self care label" data-setting-action="nav-label" data-setting-id="care"><label><input type="checkbox" data-nav-visible="care" checked data-setting-action="nav-visible" data-setting-id="care"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Goals</span><input data-nav-icon="goals" value="✧" maxlength="3" aria-label="Goals icon" data-setting-action="nav-icon" data-setting-id="goals"><input data-nav-label="goals" value="Goals" maxlength="18" aria-label="Goals label" data-setting-action="nav-label" data-setting-id="goals"><label><input type="checkbox" data-nav-visible="goals" checked data-setting-action="nav-visible" data-setting-id="goals"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Habits</span><input data-nav-icon="habits" value="☘︎" maxlength="3" aria-label="Habits icon" data-setting-action="nav-icon" data-setting-id="habits"><input data-nav-label="habits" value="Habits" maxlength="18" aria-label="Habits label" data-setting-action="nav-label" data-setting-id="habits"><label><input type="checkbox" data-nav-visible="habits" checked data-setting-action="nav-visible" data-setting-id="habits"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Calendar</span><input data-nav-icon="calendar" value="☾" maxlength="3" aria-label="Calendar icon" data-setting-action="nav-icon" data-setting-id="calendar"><input data-nav-label="calendar" value="Calendar" maxlength="18" aria-label="Calendar label" data-setting-action="nav-label" data-setting-id="calendar"><label><input type="checkbox" data-nav-visible="calendar" checked data-setting-action="nav-visible" data-setting-id="calendar"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Journal</span><input data-nav-icon="journal" value="✎" maxlength="3" aria-label="Journal icon" data-setting-action="nav-icon" data-setting-id="journal"><input data-nav-label="journal" value="Journal" maxlength="18" aria-label="Journal label" data-setting-action="nav-label" data-setting-id="journal"><label><input type="checkbox" data-nav-visible="journal" checked data-setting-action="nav-visible" data-setting-id="journal"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Little joys</span><input data-nav-icon="bucket" value="♡" maxlength="3" aria-label="Little joys icon" data-setting-action="nav-icon" data-setting-id="bucket"><input data-nav-label="bucket" value="Little joys" maxlength="18" aria-label="Little joys label" data-setting-action="nav-label" data-setting-id="bucket"><label><input type="checkbox" data-nav-visible="bucket" checked data-setting-action="nav-visible" data-setting-id="bucket"> Show</label></div>
-      </div>
-      <button type="button" class="smallbtn" data-setting-action="reset-navigation">Restore default navigation</button>
-      <p class="settings-note">Hiding a tab only hides its shortcut. Your saved information inside that section stays intact.</p>
-    </div>
-    <div class="card full">
-      <h2>My custom widgets</h2>
-      <p>Create your own cards for notes, lists, and reminders. Give each one a text symbol, choose its own accent color, and arrange your custom cards in the order you like.</p>
-      <div class="custom-widget-form">
-        <input id="newWidgetTitle" maxlength="32" placeholder="Widget name (e.g. Moon Notes)" aria-label="New widget name">
-        <input id="newWidgetIcon" maxlength="3" value="✧" aria-label="New widget text symbol">
-        <select id="newWidgetType" aria-label="Widget type"><option value="note">Quick note</option><option value="list">Checklist</option><option value="reminder">Reminder</option></select>
-        <button type="button" class="smallbtn" data-setting-action="create-widget">＋ Create widget</button>
-      </div>
-      <div id="customWidgetManager" class="custom-widget-manager"></div>
-      <p class="settings-note">Your custom widgets now appear alongside the built-in dashboard cards. Choose an individual accent and use the arrows on each card to arrange your custom widgets. Deleting a widget also deletes its contents.</p>
-    </div>
-    <div class="card">
-      <h2>Home Screen setup</h2><p>For the most app-like experience, add this website to your iPad Home Screen from Safari.</p>
-      <ol class="setup-steps"><li>Open the yearbook in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Turn on <b>Open as Web App</b>, if shown, then tap Add.</li></ol>
-      <p class="settings-note">Your Home Screen shortcut opens the yearbook in its own app-style window. iPadOS still controls the actual Home Screen and widgets.</p>
+      <h2>Make it feel like an app</h2>
+      <p>Keep Botanical Yearbook close at hand on your iPad.</p>
+      <ol class="setup-steps">
+        <li>Open the yearbook in Safari.</li><li>Tap the Share button.</li>
+        <li>Choose <b>Add to Home Screen</b>.</li>
+        <li>Turn on <b>Open as Web App</b>, if shown, then tap Add.</li>
+      </ol>
+      <p class="settings-note">Your yearbook content stays in this browser. Keep a backup before clearing Safari website data.</p>
     </div>
   </div>
 </section>
@@ -787,7 +719,7 @@ function initSettingsControls(){
  });
 }
 
-applyPersonalPrefs(readPersonalPrefs());init();applyPersonalPrefs(readPersonalPrefs());applyWidgetPrefs();applyDockPrefs();applyNavigationStudio();renderBackgroundGallery();renderCustomWidgets();initSettingsControls();
+applyPersonalPrefs(readPersonalPrefs());init();applyPersonalPrefs(readPersonalPrefs());renderCustomWidgets();initSettingsControls();
 
 </script>
 <script>
