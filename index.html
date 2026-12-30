@@ -408,7 +408,7 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
 <article class="glass-card backup-card" style="margin-top:16px">
   <div class="widget-head"><div><div class="widget-kicker">KEEP YOUR LITTLE WORLD SAFE</div><h2>Dashboard backup</h2></div><span class="widget-icon">✧</span></div>
   <p style="margin:0 0 12px">Your dashboard saves on this device. Make a backup file now and then so your lists, notes, photos and plans have a safe copy.</p>
-  <div class="hero-actions"><button class="glass-btn" onclick="exportBackup()">↓ Download backup</button><label class="photo-control">↑ Restore a backup<input id="backupInput" type="file" accept="application/json,.json" aria-label="Choose a Botanical Yearbook backup" onchange="importBackup(event)"></label></div>
+  <div class="hero-actions"><button class="glass-btn" onclick="exportBackup()">↓ Download backup</button><label class="photo-control">↑ Restore a backup<input id="backupInput" type="file" accept="application/json,.json" aria-label="Choose a Botanical Yearbook backup" data-setting-action="backup-import"></label></div>
   <div class="note-status" id="backupStatus">Backups are saved as a file in your iPad's Files app.</div>
 </article>
 </section>
@@ -436,10 +436,10 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
     </div>
     <div class="card">
       <h2>Accent color</h2><p>Pick the little highlight color used across buttons and details.</p>
-      <div class="setting-line"><label for="accentPicker">Your accent</label><input id="accentPicker" type="color" value="#91b99b" oninput="setCustomAccent(this.value)"></div>
-      <button type="button" class="smallbtn" onclick="resetAccent()">Reset accent</button>
+      <div class="setting-line"><label for="accentPicker">Your accent</label><input id="accentPicker" type="color" value="#91b99b" data-setting-action="accent"></div>
+      <button type="button" class="smallbtn" data-setting-action="reset-accent">Reset accent</button>
       <div class="setting-line" style="margin-top:14px"><label for="textTonePicker">Heading & text highlight</label>
-        <select id="textTonePicker" onchange="setTextTone(this.value)" style="max-width:160px">
+        <select id="textTonePicker" data-setting-action="text-tone" style="max-width:160px">
           <option value="lilac">Soft lilac</option><option value="sage">Botanical sage</option><option value="cream">Warm cream</option><option value="rose">Dusty rose</option>
         </select>
       </div>
@@ -448,71 +448,71 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
     <div class="card">
       <h2>Reading comfort</h2><p>Fine-tune text and the glass-card finish for your screen.</p>
       <div class="setting-line"><label for="fontScale">Text size</label><output id="fontScaleValue">100%</output></div>
-      <input id="fontScale" class="ipad-range" aria-label="Text size, 90 to 120 percent" type="range" min="90" max="120" step="5" value="100" oninput="setFontScale(this.value)" style="width:100%;accent-color:#b7a4d4">
+      <input id="fontScale" class="ipad-range" aria-label="Text size, 90 to 120 percent" type="range" min="90" max="120" step="5" value="100" data-setting-action="font-scale" style="width:100%;accent-color:#b7a4d4">
       <div class="setting-line" style="margin-top:16px"><label for="glassLevel">Card glass effect</label><output id="glassLevelValue">Balanced</output></div>
-      <input id="glassLevel" class="ipad-range" aria-label="Card glass effect: clearer, balanced, or frosted" type="range" min="1" max="3" step="1" value="2" oninput="setGlassLevel(this.value)" style="width:100%;accent-color:#b7a4d4">
+      <input id="glassLevel" class="ipad-range" aria-label="Card glass effect: clearer, balanced, or frosted" type="range" min="1" max="3" step="1" value="2" data-setting-action="glass-level" style="width:100%;accent-color:#b7a4d4">
     </div>
     <div class="card">
       <h2>Display preferences</h2><p>Small comforts for how the app behaves.</p>
-      <label class="setting-toggle"><input id="reduceMotion" type="checkbox" onchange="setReduceMotion(this.checked)"> Reduce animations</label>
-      <label class="setting-toggle"><input id="showWelcome" type="checkbox" checked onchange="setWelcomeVisible(this.checked)"> Show the welcome banner</label>
-      <label class="setting-toggle"><input id="showDock" type="checkbox" checked onchange="setDockVisible(this.checked)"> Show the floating shortcut dock</label>
+      <label class="setting-toggle"><input id="reduceMotion" type="checkbox" data-setting-action="reduce-motion"> Reduce animations</label>
+      <label class="setting-toggle"><input id="showWelcome" type="checkbox" checked data-setting-action="show-welcome"> Show the welcome banner</label>
+      <label class="setting-toggle"><input id="showDock" type="checkbox" checked data-setting-action="show-dock"> Show the floating shortcut dock</label>
     </div>
     <div class="card full">
       <h2>Your dashboard widgets</h2>
       <p>Choose which cards appear on Home, and give them names that feel more like you.</p>
       <div id="widgetPersonalizer" class="widget-personalizer">
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="daily" checked onchange="setWidgetVisible('daily',this.checked)"><span>Today's plan</span></label><input aria-label="Rename today's plan widget" data-widget-title="daily" value="Today's plan" maxlength="28" onchange="setWidgetTitle('daily',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="calendar" checked onchange="setWidgetVisible('calendar',this.checked)"><span>Calendar</span></label><input aria-label="Rename calendar widget" data-widget-title="calendar" value="Your calendar" maxlength="28" onchange="setWidgetTitle('calendar',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="morning" checked onchange="setWidgetVisible('morning',this.checked)"><span>Morning ritual</span></label><input aria-label="Rename morning ritual widget" data-widget-title="morning" value="Morning ritual" maxlength="28" onchange="setWidgetTitle('morning',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="habits" checked onchange="setWidgetVisible('habits',this.checked)"><span>Habit garden</span></label><input aria-label="Rename habit widget" data-widget-title="habits" value="Habit garden" maxlength="28" onchange="setWidgetTitle('habits',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="evening" checked onchange="setWidgetVisible('evening',this.checked)"><span>Evening ritual</span></label><input aria-label="Rename evening ritual widget" data-widget-title="evening" value="Evening ritual" maxlength="28" onchange="setWidgetTitle('evening',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="care" checked onchange="setWidgetVisible('care',this.checked)"><span>Care reminders</span></label><input aria-label="Rename care reminders widget" data-widget-title="care" value="Care reminders" maxlength="28" onchange="setWidgetTitle('care',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="focus" checked onchange="setWidgetVisible('focus',this.checked)"><span>Monthly focus</span></label><input aria-label="Rename monthly focus widget" data-widget-title="focus" value="Monthly focus" maxlength="28" onchange="setWidgetTitle('focus',this.value)"></div>
-        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="note" checked onchange="setWidgetVisible('note',this.checked)"><span>Quick note</span></label><input aria-label="Rename quick note widget" data-widget-title="note" value="Quick note" maxlength="28" onchange="setWidgetTitle('note',this.value)"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="daily" checked data-setting-action="widget-visible" data-setting-id="daily"><span>Today's plan</span></label><input aria-label="Rename today's plan widget" data-widget-title="daily" value="Today's plan" maxlength="28" data-setting-action="widget-title" data-setting-id="daily"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="calendar" checked data-setting-action="widget-visible" data-setting-id="calendar"><span>Calendar</span></label><input aria-label="Rename calendar widget" data-widget-title="calendar" value="Your calendar" maxlength="28" data-setting-action="widget-title" data-setting-id="calendar"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="morning" checked data-setting-action="widget-visible" data-setting-id="morning"><span>Morning ritual</span></label><input aria-label="Rename morning ritual widget" data-widget-title="morning" value="Morning ritual" maxlength="28" data-setting-action="widget-title" data-setting-id="morning"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="habits" checked data-setting-action="widget-visible" data-setting-id="habits"><span>Habit garden</span></label><input aria-label="Rename habit widget" data-widget-title="habits" value="Habit garden" maxlength="28" data-setting-action="widget-title" data-setting-id="habits"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="evening" checked data-setting-action="widget-visible" data-setting-id="evening"><span>Evening ritual</span></label><input aria-label="Rename evening ritual widget" data-widget-title="evening" value="Evening ritual" maxlength="28" data-setting-action="widget-title" data-setting-id="evening"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="care" checked data-setting-action="widget-visible" data-setting-id="care"><span>Care reminders</span></label><input aria-label="Rename care reminders widget" data-widget-title="care" value="Care reminders" maxlength="28" data-setting-action="widget-title" data-setting-id="care"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="focus" checked data-setting-action="widget-visible" data-setting-id="focus"><span>Monthly focus</span></label><input aria-label="Rename monthly focus widget" data-widget-title="focus" value="Monthly focus" maxlength="28" data-setting-action="widget-title" data-setting-id="focus"></div>
+        <div class="widget-setting"><label><input type="checkbox" data-widget-visible="note" checked data-setting-action="widget-visible" data-setting-id="note"><span>Quick note</span></label><input aria-label="Rename quick note widget" data-widget-title="note" value="Quick note" maxlength="28" data-setting-action="widget-title" data-setting-id="note"></div>
       </div>
-      <button type="button" class="smallbtn" onclick="resetWidgetPersonalization()">Reset widget names & visibility</button>
+      <button type="button" class="smallbtn" data-setting-action="reset-widgets">Reset widget names & visibility</button>
     </div>
     <div class="card full">
       <h2>Shortcut icon studio</h2>
       <p>Choose a symbol set for your floating dock, then fine-tune each shortcut. These are text glyphs, not emoji.</p>
       <div class="icon-set-row">
-        <button type="button" class="smallbtn" onclick="setDockIconSet('botanical')">❧ Botanical</button>
-        <button type="button" class="smallbtn" onclick="setDockIconSet('celestial')">☾ Celestial</button>
-        <button type="button" class="smallbtn" onclick="setDockIconSet('minimal')">⌂ Minimal</button>
+        <button type="button" class="smallbtn" data-setting-action="dock-set-botanical">❧ Botanical</button>
+        <button type="button" class="smallbtn" data-setting-action="dock-set-celestial">☾ Celestial</button>
+        <button type="button" class="smallbtn" data-setting-action="dock-set-minimal">⌂ Minimal</button>
       </div>
       <div class="dock-editor">
-        <label><span>Home</span><input maxlength="3" data-dock-icon="home" value="⌂" aria-label="Home shortcut symbol" onchange="setDockIcon('home',this.value)"><input maxlength="16" data-dock-label="home" value="Home" aria-label="Home shortcut label" onchange="setDockLabel('home',this.value)"></label>
-        <label><span>Care</span><input maxlength="3" data-dock-icon="care" value="✿" aria-label="Care shortcut symbol" onchange="setDockIcon('care',this.value)"><input maxlength="16" data-dock-label="care" value="Care" aria-label="Care shortcut label" onchange="setDockLabel('care',this.value)"></label>
-        <label><span>Habits</span><input maxlength="3" data-dock-icon="habits" value="☘︎" aria-label="Habits shortcut symbol" onchange="setDockIcon('habits',this.value)"><input maxlength="16" data-dock-label="habits" value="Habits" aria-label="Habits shortcut label" onchange="setDockLabel('habits',this.value)"></label>
-        <label><span>Calendar</span><input maxlength="3" data-dock-icon="calendar" value="☾" aria-label="Calendar shortcut symbol" onchange="setDockIcon('calendar',this.value)"><input maxlength="16" data-dock-label="calendar" value="Calendar" aria-label="Calendar shortcut label" onchange="setDockLabel('calendar',this.value)"></label>
-        <label><span>Journal</span><input maxlength="3" data-dock-icon="journal" value="✎" aria-label="Journal shortcut symbol" onchange="setDockIcon('journal',this.value)"><input maxlength="16" data-dock-label="journal" value="Journal" aria-label="Journal shortcut label" onchange="setDockLabel('journal',this.value)"></label>
+        <label><span>Home</span><input maxlength="3" data-dock-icon="home" value="⌂" aria-label="Home shortcut symbol" data-setting-action="dock-icon" data-setting-id="home"><input maxlength="16" data-dock-label="home" value="Home" aria-label="Home shortcut label" data-setting-action="dock-label" data-setting-id="home"></label>
+        <label><span>Care</span><input maxlength="3" data-dock-icon="care" value="✿" aria-label="Care shortcut symbol" data-setting-action="dock-icon" data-setting-id="care"><input maxlength="16" data-dock-label="care" value="Care" aria-label="Care shortcut label" data-setting-action="dock-label" data-setting-id="care"></label>
+        <label><span>Habits</span><input maxlength="3" data-dock-icon="habits" value="☘︎" aria-label="Habits shortcut symbol" data-setting-action="dock-icon" data-setting-id="habits"><input maxlength="16" data-dock-label="habits" value="Habits" aria-label="Habits shortcut label" data-setting-action="dock-label" data-setting-id="habits"></label>
+        <label><span>Calendar</span><input maxlength="3" data-dock-icon="calendar" value="☾" aria-label="Calendar shortcut symbol" data-setting-action="dock-icon" data-setting-id="calendar"><input maxlength="16" data-dock-label="calendar" value="Calendar" aria-label="Calendar shortcut label" data-setting-action="dock-label" data-setting-id="calendar"></label>
+        <label><span>Journal</span><input maxlength="3" data-dock-icon="journal" value="✎" aria-label="Journal shortcut symbol" data-setting-action="dock-icon" data-setting-id="journal"><input maxlength="16" data-dock-label="journal" value="Journal" aria-label="Journal shortcut label" data-setting-action="dock-label" data-setting-id="journal"></label>
       </div>
       <p class="settings-note">Tip: try symbols like ✧, ❀, ☽, ♡, ❦, ✎, or ⌂.</p>
-      <button type="button" class="smallbtn" onclick="resetDockIcons()">Restore original shortcut icons</button>
+      <button type="button" class="smallbtn" data-setting-action="reset-dock">Restore original shortcut icons</button>
     </div>
     <div class="card full">
       <h2>Background gallery</h2>
       <p>Save a few favorite scenes and switch the forest atmosphere whenever the mood changes. Your current hero photo and planner content stay separate.</p>
       <div class="background-gallery" id="backgroundGallery">
-        <button type="button" class="background-add" onclick="document.getElementById('galleryPhotoInput').click()"><span>＋</span><b>Add a photo</b><small>Choose from Photos or Files</small></button>
-        <button type="button" class="background-default" onclick="useDefaultForest()"><span>❧</span><b>Original forest</b><small>Return to the built-in background</small></button>
+        <button type="button" class="background-add" data-setting-action="gallery-add"><span>＋</span><b>Add a photo</b><small>Choose from Photos or Files</small></button>
+        <button type="button" class="background-default" data-setting-action="gallery-default"><span>❧</span><b>Original forest</b><small>Return to the built-in background</small></button>
       </div>
-      <input id="galleryPhotoInput" type="file" accept="image/*" hidden onchange="addGalleryBackground(this)">
+      <input id="galleryPhotoInput" type="file" accept="image/*" hidden data-setting-action="gallery-file">
       <p class="settings-note">Up to 4 saved photos. Images are compressed and stored on this device. If Safari storage is cleared, saved gallery photos may be lost, so keep originals in Photos.</p>
     </div>
     <div class="card full">
       <h2>Navigation studio</h2>
       <p>Choose which sections appear in your top navigation, and personalize their text symbols and labels. Home and Settings always stay available.</p>
       <div class="navigation-editor" id="navigationEditor">
-        <div class="navigation-setting"><span class="nav-setting-name">Self care</span><input data-nav-icon="care" value="✿" maxlength="3" aria-label="Self care icon" onchange="setNavItem('care','icon',this.value)"><input data-nav-label="care" value="Self care" maxlength="18" aria-label="Self care label" onchange="setNavItem('care','label',this.value)"><label><input type="checkbox" data-nav-visible="care" checked onchange="setNavItem('care','visible',this.checked)"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Goals</span><input data-nav-icon="goals" value="✧" maxlength="3" aria-label="Goals icon" onchange="setNavItem('goals','icon',this.value)"><input data-nav-label="goals" value="Goals" maxlength="18" aria-label="Goals label" onchange="setNavItem('goals','label',this.value)"><label><input type="checkbox" data-nav-visible="goals" checked onchange="setNavItem('goals','visible',this.checked)"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Habits</span><input data-nav-icon="habits" value="☘︎" maxlength="3" aria-label="Habits icon" onchange="setNavItem('habits','icon',this.value)"><input data-nav-label="habits" value="Habits" maxlength="18" aria-label="Habits label" onchange="setNavItem('habits','label',this.value)"><label><input type="checkbox" data-nav-visible="habits" checked onchange="setNavItem('habits','visible',this.checked)"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Calendar</span><input data-nav-icon="calendar" value="☾" maxlength="3" aria-label="Calendar icon" onchange="setNavItem('calendar','icon',this.value)"><input data-nav-label="calendar" value="Calendar" maxlength="18" aria-label="Calendar label" onchange="setNavItem('calendar','label',this.value)"><label><input type="checkbox" data-nav-visible="calendar" checked onchange="setNavItem('calendar','visible',this.checked)"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Journal</span><input data-nav-icon="journal" value="✎" maxlength="3" aria-label="Journal icon" onchange="setNavItem('journal','icon',this.value)"><input data-nav-label="journal" value="Journal" maxlength="18" aria-label="Journal label" onchange="setNavItem('journal','label',this.value)"><label><input type="checkbox" data-nav-visible="journal" checked onchange="setNavItem('journal','visible',this.checked)"> Show</label></div>
-        <div class="navigation-setting"><span class="nav-setting-name">Little joys</span><input data-nav-icon="bucket" value="♡" maxlength="3" aria-label="Little joys icon" onchange="setNavItem('bucket','icon',this.value)"><input data-nav-label="bucket" value="Little joys" maxlength="18" aria-label="Little joys label" onchange="setNavItem('bucket','label',this.value)"><label><input type="checkbox" data-nav-visible="bucket" checked onchange="setNavItem('bucket','visible',this.checked)"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Self care</span><input data-nav-icon="care" value="✿" maxlength="3" aria-label="Self care icon" data-setting-action="nav-icon" data-setting-id="care"><input data-nav-label="care" value="Self care" maxlength="18" aria-label="Self care label" data-setting-action="nav-label" data-setting-id="care"><label><input type="checkbox" data-nav-visible="care" checked data-setting-action="nav-visible" data-setting-id="care"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Goals</span><input data-nav-icon="goals" value="✧" maxlength="3" aria-label="Goals icon" data-setting-action="nav-icon" data-setting-id="goals"><input data-nav-label="goals" value="Goals" maxlength="18" aria-label="Goals label" data-setting-action="nav-label" data-setting-id="goals"><label><input type="checkbox" data-nav-visible="goals" checked data-setting-action="nav-visible" data-setting-id="goals"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Habits</span><input data-nav-icon="habits" value="☘︎" maxlength="3" aria-label="Habits icon" data-setting-action="nav-icon" data-setting-id="habits"><input data-nav-label="habits" value="Habits" maxlength="18" aria-label="Habits label" data-setting-action="nav-label" data-setting-id="habits"><label><input type="checkbox" data-nav-visible="habits" checked data-setting-action="nav-visible" data-setting-id="habits"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Calendar</span><input data-nav-icon="calendar" value="☾" maxlength="3" aria-label="Calendar icon" data-setting-action="nav-icon" data-setting-id="calendar"><input data-nav-label="calendar" value="Calendar" maxlength="18" aria-label="Calendar label" data-setting-action="nav-label" data-setting-id="calendar"><label><input type="checkbox" data-nav-visible="calendar" checked data-setting-action="nav-visible" data-setting-id="calendar"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Journal</span><input data-nav-icon="journal" value="✎" maxlength="3" aria-label="Journal icon" data-setting-action="nav-icon" data-setting-id="journal"><input data-nav-label="journal" value="Journal" maxlength="18" aria-label="Journal label" data-setting-action="nav-label" data-setting-id="journal"><label><input type="checkbox" data-nav-visible="journal" checked data-setting-action="nav-visible" data-setting-id="journal"> Show</label></div>
+        <div class="navigation-setting"><span class="nav-setting-name">Little joys</span><input data-nav-icon="bucket" value="♡" maxlength="3" aria-label="Little joys icon" data-setting-action="nav-icon" data-setting-id="bucket"><input data-nav-label="bucket" value="Little joys" maxlength="18" aria-label="Little joys label" data-setting-action="nav-label" data-setting-id="bucket"><label><input type="checkbox" data-nav-visible="bucket" checked data-setting-action="nav-visible" data-setting-id="bucket"> Show</label></div>
       </div>
-      <button type="button" class="smallbtn" onclick="resetNavigationStudio()">Restore default navigation</button>
+      <button type="button" class="smallbtn" data-setting-action="reset-navigation">Restore default navigation</button>
       <p class="settings-note">Hiding a tab only hides its shortcut. Your saved information inside that section stays intact.</p>
     </div>
     <div class="card full">
@@ -522,7 +522,7 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
         <input id="newWidgetTitle" maxlength="32" placeholder="Widget name (e.g. Moon Notes)" aria-label="New widget name">
         <input id="newWidgetIcon" maxlength="3" value="✧" aria-label="New widget text symbol">
         <select id="newWidgetType" aria-label="Widget type"><option value="note">Quick note</option><option value="list">Checklist</option><option value="reminder">Reminder</option></select>
-        <button type="button" class="smallbtn" onclick="createCustomWidget()">＋ Create widget</button>
+        <button type="button" class="smallbtn" data-setting-action="create-widget">＋ Create widget</button>
       </div>
       <div id="customWidgetManager" class="custom-widget-manager"></div>
       <p class="settings-note">Your custom widgets now appear alongside the built-in dashboard cards. Choose an individual accent and use the arrows on each card to arrange your custom widgets. Deleting a widget also deletes its contents.</p>
@@ -654,19 +654,19 @@ function renderCustomWidgets(){
    (w.items||[]).forEach((it,i)=>{
     const row=document.createElement('label');row.className='custom-list-item';
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;
-    cb.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target&&target.items[i]){target.items[i].done=cb.checked;if(writeCustomWidgets(all)){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Checklist updated'}}};
+    cb.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target&&target.items[i]){target.items[i].done=cb.checked;writeCustomWidgets(all)}};
     const txt=document.createElement('span');txt.textContent=it.text;row.append(cb,txt);card.append(row)
    });
    const add=document.createElement('div');add.className='custom-widget-add';
    const field=document.createElement('input');field.type='text';field.placeholder='Add a list item';field.setAttribute('aria-label','New checklist item');
    const btn=document.createElement('button');btn.type='button';btn.textContent='＋';
-   btn.onclick=()=>{const val=field.value.trim();if(!val)return;const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);target.items=target.items||[];target.items.push({text:val,done:false});if(writeCustomWidgets(all))renderCustomWidgets()};
+   btn.onclick=()=>{const val=field.value.trim();if(!val)return;const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);target.items=target.items||[];target.items.push({text:val,done:false});writeCustomWidgets(all);renderCustomWidgets()};
    add.append(field,btn);card.append(add)
   }else{
    const field=document.createElement('textarea');field.value=w.content||'';
    field.placeholder=w.type==='reminder'?'Write a reminder…':'Write a little something…';
    field.setAttribute('aria-label',w.title+' content');
-   field.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target){target.content=field.value;if(writeCustomWidgets(all)){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Widget content saved';toast()}}};
+   field.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target){target.content=field.value;writeCustomWidgets(all);toast()}};
    card.append(field)
   }
   const tools=document.createElement('div');tools.className='custom-widget-tools';
@@ -682,7 +682,7 @@ function renderCustomWidgets(){
   Object.entries(CUSTOM_WIDGET_ACCENTS).forEach(([key,value])=>{const option=document.createElement('option');option.value=key;option.textContent=value.label;if((w.accent||'lilac')===key)option.selected=true;select.append(option)});
   select.addEventListener('change',()=>{setCustomWidgetAccent(w.id,select.value);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Widget accent saved on this iPad';});
   const del=document.createElement('button');del.type='button';del.textContent='Delete';
-  del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){if(writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id))){renderCustomWidgets();const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Custom widget deleted'}}};
+  del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id));renderCustomWidgets()}};
   managerControls.append(select,del);row.append(name,managerControls);manager.append(row)
  });
  if(!items.length)manager.textContent='No custom widgets yet — create your first one above.'
@@ -708,9 +708,9 @@ function useDefaultForest(){delete data.forestPhoto;try{localStorage.setItem('bo
 const DOCK_ICON_SETS={botanical:{home:'⌂',care:'✿',habits:'☘︎',calendar:'❧',journal:'✎'},celestial:{home:'✧',care:'☼',habits:'☽',calendar:'☾',journal:'☆'},minimal:{home:'⌂',care:'＋',habits:'✓',calendar:'□',journal:'✎'}};
 const DOCK_DEFAULT_LABELS={home:'Home',care:'Care',habits:'Habits',calendar:'Calendar',journal:'Journal'};
 function applyDockPrefs(){const p=readPersonalPrefs(),icons=p.dockIcons||{},labels=p.dockLabels||{};Object.keys(DOCK_DEFAULT_LABELS).forEach(id=>{const item=document.querySelector('[data-dock="'+id+'"]');if(item){const s=item.querySelector('span'),sm=item.querySelector('small');if(s)s.textContent=icons[id]||DOCK_ICON_SETS.botanical[id];if(sm)sm.textContent=labels[id]||DOCK_DEFAULT_LABELS[id]}const ii=document.querySelector('[data-dock-icon="'+id+'"]'),li=document.querySelector('[data-dock-label="'+id+'"]');if(ii)ii.value=icons[id]||DOCK_ICON_SETS.botanical[id];if(li)li.value=labels[id]||DOCK_DEFAULT_LABELS[id]})}
-function setDockIcon(id,value){const clean=(value||'').trim().slice(0,3)||DOCK_ICON_SETS.botanical[id],p=readPersonalPrefs();if(updatePrefs({dockIcons:{...(p.dockIcons||{}),[id]:clean}})){applyDockPrefs();toast()}}
-function setDockLabel(id,value){const clean=(value||'').trim().slice(0,16)||DOCK_DEFAULT_LABELS[id],p=readPersonalPrefs();if(updatePrefs({dockLabels:{...(p.dockLabels||{}),[id]:clean}})){applyDockPrefs();toast()}}
-function setDockIconSet(name){const icons=DOCK_ICON_SETS[name]||DOCK_ICON_SETS.botanical;if(updatePrefs({dockIcons:icons})){applyDockPrefs();toast()}}
+function setDockIcon(id,value){const clean=(value||'').trim().slice(0,3)||DOCK_ICON_SETS.botanical[id],p=readPersonalPrefs();if(updatePrefs({dockIcons:{...(p.dockIcons||{}),[id]:clean}})){applyDockPrefs();showSettingsFeedback('Shortcut symbol saved');toast()}}
+function setDockLabel(id,value){const clean=(value||'').trim().slice(0,16)||DOCK_DEFAULT_LABELS[id],p=readPersonalPrefs();if(updatePrefs({dockLabels:{...(p.dockLabels||{}),[id]:clean}})){applyDockPrefs();showSettingsFeedback('Shortcut label saved');toast()}}
+function setDockIconSet(name){const icons=DOCK_ICON_SETS[name]||DOCK_ICON_SETS.botanical;if(updatePrefs({dockIcons:icons})){applyDockPrefs();showSettingsFeedback('Shortcut symbol set saved');toast()}}
 function resetDockIcons(){if(updatePrefs({dockIcons:{},dockLabels:{}})){applyDockPrefs();showSettingsFeedback('Shortcut icons and labels reset')}}
 
 
@@ -734,50 +734,60 @@ function renderHomeWidgets(){renderMiniList('morning','homeMorning',4);renderMin
 function renderMiniCalendar(){let el=document.getElementById('miniCalendar');if(!el)return;let now=new Date(),year=2027,month=now.getFullYear()===2027?now.getMonth():0;let title=document.getElementById('miniMonthTitle');if(title)title.textContent=new Date(year,month,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});el.innerHTML='';['S','M','T','W','T','F','S'].forEach(x=>{let d=document.createElement('div');d.className='mini-head';d.textContent=x;el.append(d)});let first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();for(let i=0;i<first;i++){let d=document.createElement('div');d.style.background='transparent';el.append(d)}for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;let date=`${year}-${String(month+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;if(now.getFullYear()===year&&now.getMonth()===month&&now.getDate()===n)d.classList.add('mini-today');if((data.events||[]).some(e=>e.date===date))d.classList.add('mini-has-event');d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Open '+new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'}));d.onclick=()=>{jumpTo('calendar');let input=document.getElementById('eventDate');if(input)input.value=date};d.onkeydown=(ev)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();d.click()}};el.append(d)}}
 function renderHomeEvents(){let el=document.getElementById('homeEvents');if(!el)return;el.innerHTML='';let today=new Date(),key=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;let upcoming=(data.events||[]).filter(e=>e.date>=key).slice(0,3);if(!upcoming.length){let d=document.createElement('div');d.className='empty-note';d.textContent='Nothing on the calendar yet. A little breathing room.';el.append(d);return}upcoming.forEach(e=>{let d=document.createElement('div');d.className='listitem';let span=document.createElement('span');span.textContent=new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+e.name;d.append(span);el.append(d)})}
 function saveQuickNote(){let el=document.getElementById('quickNote');data.quickNote=el.value;localStorage.setItem('botanical2027',JSON.stringify(data));let s=document.getElementById('quickNoteStatus');if(s)s.textContent='Saved on this device · just now'}
-function exportBackup(){
- try{
-  ['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites'].forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value});
-  const payload={app:'Botanical Yearbook',version:7,exportedAt:new Date().toISOString(),data,
-   settings:{preferences:localStorage.getItem(PERSONAL_PREFS_KEY)||'{}',customWidgets:localStorage.getItem(CUSTOM_WIDGET_KEY)||'[]',backgroundGallery:localStorage.getItem('botanical2027BackgroundGallery')||'[]'}};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='Botanical_Yearbook_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);const status=document.getElementById('backupStatus');if(status)status.textContent='Complete backup prepared · includes dashboard data and personalization';
- }catch(err){const status=document.getElementById('backupStatus');if(status)status.textContent='Could not create backup. Your current data is unchanged.';alert('Could not create the backup on this device. Please try again.')}
-}
-function importBackup(event){
- const file=event.target.files&&event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  const keys=['botanical2027',PERSONAL_PREFS_KEY,CUSTOM_WIDGET_KEY,'botanical2027BackgroundGallery'];
-  const before={};keys.forEach(k=>before[k]=localStorage.getItem(k));
-  try{
-   const payload=JSON.parse(reader.result),incoming=payload&&payload.data?payload.data:payload;
-   if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||(!Array.isArray(incoming.daily)&&!Array.isArray(incoming.events)))throw new Error('Invalid backup');
-   const settings=payload&&payload.settings?payload.settings:null;
-   let prefs='{}',widgets='[]',gallery='[]';
-   if(settings){
-    prefs=typeof settings.preferences==='string'?settings.preferences:JSON.stringify(settings.preferences||{});
-    widgets=typeof settings.customWidgets==='string'?settings.customWidgets:JSON.stringify(settings.customWidgets||[]);
-    gallery=typeof settings.backgroundGallery==='string'?settings.backgroundGallery:JSON.stringify(settings.backgroundGallery||[]);
-    const parsedPrefs=JSON.parse(prefs),parsedWidgets=JSON.parse(widgets),parsedGallery=JSON.parse(gallery);
-    if(!parsedPrefs||typeof parsedPrefs!=='object'||Array.isArray(parsedPrefs)||!Array.isArray(parsedWidgets)||!Array.isArray(parsedGallery))throw new Error('Invalid settings');
-   }
-   if(!confirm('Restore this backup? It will replace dashboard data and, for complete backups, saved personalization on this browser.'))return;
-   localStorage.setItem('botanical2027',JSON.stringify(incoming));
-   if(settings){localStorage.setItem(PERSONAL_PREFS_KEY,prefs);localStorage.setItem(CUSTOM_WIDGET_KEY,widgets);localStorage.setItem('botanical2027BackgroundGallery',gallery)}
-   location.reload();
-  }catch(err){
-   keys.forEach(k=>{try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(rollbackError){}});
-   alert('That file could not be restored. Your existing dashboard and settings have been kept.');
-  }finally{event.target.value=''}
- };
- reader.onerror=()=>{alert('Could not read that backup file. Please try again.');event.target.value=''};
- reader.readAsText(file);
-}
+function exportBackup(){try{save();let payload={app:'Botanical Yearbook',version:6,exportedAt:new Date().toISOString(),data};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Botanical_Yearbook_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);let s=document.getElementById('backupStatus');if(s)s.textContent='Backup prepared · check your Files or Downloads folder';}catch(err){alert('Could not create the backup on this device. Please try again.')}}
+function importBackup(event){let file=event.target.files&&event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let payload=JSON.parse(reader.result);let incoming=payload&&payload.data?payload.data:payload;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Invalid backup');if(!confirm('Restore this backup? It will replace the dashboard data currently saved in this browser.'))return;data=incoming;localStorage.setItem('botanical2027',JSON.stringify(data));location.reload()}catch(err){alert('That file does not look like a valid Botanical Yearbook backup. Your current dashboard data has not been changed.')}finally{event.target.value=''}};reader.readAsText(file)}
 function editIntentions(){let v=prompt('Write your yearly intentions, separated by ·',data.intentions||'Prioritize myself · Make space for joy · Choose consistency over perfection');if(v!==null){data.intentions=v;document.getElementById('intentions').textContent=v;save()}}
 function clearJournal(){if(confirm('Clear this journal page?')){document.getElementById('journalText').value='';save()}}
 function insertPrompt(q){let el=document.getElementById('journalText');el.value+=(el.value?'\n\n':'')+q+'\n';el.focus();save()}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});applyPersonalPrefs(readPersonalPrefs());init();applyPersonalPrefs(readPersonalPrefs());applyWidgetPrefs();applyDockPrefs();applyNavigationStudio();renderBackgroundGallery();renderCustomWidgets();applyDockSymbols();
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});
+function initSettingsControls(){
+ const root=document.getElementById('settings');
+ if(!root)return;
+ const one=(selector)=>root.querySelector(selector);
+ root.querySelectorAll('[data-setting-action]').forEach(control=>{
+  const action=control.dataset.settingAction,id=control.dataset.settingId;
+  const onChange=()=>{
+   switch(action){
+    case 'accent':setCustomAccent(control.value);break;
+    case 'text-tone':setTextTone(control.value);break;
+    case 'font-scale':setFontScale(control.value);break;
+    case 'glass-level':setGlassLevel(control.value);break;
+    case 'reduce-motion':setReduceMotion(control.checked);break;
+    case 'show-welcome':setWelcomeVisible(control.checked);break;
+    case 'show-dock':setDockVisible(control.checked);break;
+    case 'widget-visible':setWidgetVisible(id,control.checked);break;
+    case 'widget-title':setWidgetTitle(id,control.value);break;
+    case 'dock-icon':setDockIcon(id,control.value);break;
+    case 'dock-label':setDockLabel(id,control.value);break;
+    case 'nav-icon':setNavItem(id,'icon',control.value);break;
+    case 'nav-label':setNavItem(id,'label',control.value);break;
+    case 'nav-visible':setNavItem(id,'visible',control.checked);break;
+    case 'gallery-file':addGalleryBackground(control);break;
+    case 'backup-import':importBackup({target:control});break;
+   }
+  };
+  if(['accent','font-scale','glass-level'].includes(action)){
+   control.addEventListener('input',onChange);
+  }else if(action==='text-tone'||action==='gallery-file'||action==='backup-import'){
+   control.addEventListener('change',onChange);
+  }else if(action!=='gallery-add'&&!action.startsWith('dock-set-')&&
+           !['reset-accent','reset-widgets','reset-dock','gallery-default','reset-navigation','create-widget'].includes(action)){
+   control.addEventListener('change',onChange);
+  }
+  if(action==='reset-accent')control.addEventListener('click',resetAccent);
+  if(action==='reset-widgets')control.addEventListener('click',resetWidgetPersonalization);
+  if(action==='dock-set-botanical')control.addEventListener('click',()=>setDockIconSet('botanical'));
+  if(action==='dock-set-celestial')control.addEventListener('click',()=>setDockIconSet('celestial'));
+  if(action==='dock-set-minimal')control.addEventListener('click',()=>setDockIconSet('minimal'));
+  if(action==='reset-dock')control.addEventListener('click',resetDockIcons);
+  if(action==='gallery-add')control.addEventListener('click',()=>{const input=one('#galleryPhotoInput');if(input)input.click()});
+  if(action==='gallery-default')control.addEventListener('click',useDefaultForest);
+  if(action==='reset-navigation')control.addEventListener('click',resetNavigationStudio);
+  if(action==='create-widget')control.addEventListener('click',createCustomWidget);
+ });
+}
+
+applyPersonalPrefs(readPersonalPrefs());init();applyPersonalPrefs(readPersonalPrefs());applyWidgetPrefs();applyDockPrefs();applyNavigationStudio();renderBackgroundGallery();renderCustomWidgets();initSettingsControls();
 
 </script>
 <script>
