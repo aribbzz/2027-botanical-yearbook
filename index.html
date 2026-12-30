@@ -318,6 +318,40 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
   .appearance-savebar .appearance-save{width:100%;min-height:52px}
 }
 
+
+/* V25 — cohesive iPad Settings interaction and feedback */
+#settings{scroll-margin-top:18px}
+#settings .settings-grid{align-items:start;gap:16px}
+#settings .settings-grid>.card{min-width:0;overflow:visible}
+#settings .settings-grid .card h2{margin-bottom:7px}
+#settings .settings-grid .card>p{max-width:62ch;line-height:1.55}
+#settings .settings-grid input:not([type=checkbox]):not([type=range]):not([type=color]),
+#settings .settings-grid select{min-height:46px;font-size:14px}
+#settings .settings-grid button{min-height:46px;font-size:13px}
+#settings .settings-grid input[type=checkbox]{width:23px;height:23px;min-width:23px}
+#settings .settings-grid .setting-toggle{min-height:54px;padding:7px 0;font-size:14px}
+#settings .settings-grid .widget-setting{gap:10px;padding:13px}
+#settings .settings-grid .widget-setting label{min-height:36px;font-size:13px}
+#settings .settings-grid .widget-setting input[type=text]{width:100%;min-width:0}
+#settings .settings-grid .dock-editor{gap:10px}
+#settings .settings-grid .dock-editor input{min-width:0;width:100%}
+#settings .settings-grid .custom-widget-manager-row{min-height:60px}
+#settings .settings-grid .background-tile{min-height:112px}
+#settings .settings-grid .nav-editor-row{min-height:60px}
+#settingsSaveStatus{display:block;min-height:24px;padding:5px 0;font-size:12px!important;line-height:1.5}
+#settingsSaveStatus.settings-error{color:#ffd0d0!important}
+#settings .appearance-savebar{position:sticky;top:8px;z-index:8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#settings button:focus-visible,#settings input:focus-visible,#settings select:focus-visible{outline:3px solid var(--user-text-accent,#c9b9e8);outline-offset:3px}
+@media(min-width:760px){
+ #settings .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settings .settings-grid>.card.full{grid-column:1/-1}
+}
+@media(max-width:759px){
+ #settings .settings-grid{grid-template-columns:minmax(0,1fr)}
+ #settings .settings-grid>.card{padding:16px}
+ #settings .appearance-savebar{position:relative;top:auto}
+}
+
 </style>
 </head>
 <body><main class="shell">
@@ -388,7 +422,8 @@ body[data-active-theme="forestLilac"] .widget-kicker,body[data-active-theme="for
 <section id="settings" class="section">
   <div class="eyebrow">Your space · your rules</div>
   <h2 style="font:normal 29px Georgia;margin:6px 0 6px">Personalize your yearbook</h2>
-  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Tune the look and feel until this little corner feels like yours. Your choices save on this device.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>\n  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" id="botanicalThemeSave" class="smallbtn appearance-save">Save appearance</button></div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">Personalize the look, dashboard, shortcuts, and navigation. Changes save on this iPad, with a status message when they do.</p><p id="settingsSaveStatus" class="settings-note" aria-live="polite">Changes save automatically.</p>
+  <div class="appearance-savebar"><span>Try a look first, then save it to this iPad.</span><button type="button" id="botanicalThemeSave" class="smallbtn appearance-save">Save appearance</button></div>
   <div class="cards settings-grid">
     <div class="card full">
       <h2>Atmosphere</h2><p>Tap a look to preview it across your yearbook. Save when you love it.</p>
@@ -519,7 +554,7 @@ function toggleLayoutMode(){layoutEditing=!layoutEditing;const grid=document.get
 function moveWidget(button,direction){const card=button.closest('[data-widget]'),grid=document.getElementById('dashboardGrid'),cards=Array.from(grid.querySelectorAll(':scope>[data-widget]')),index=cards.indexOf(card),target=index+direction;if(target<0||target>=cards.length)return;const other=cards[target];if(direction<0)grid.insertBefore(card,other);else grid.insertBefore(other,card);try{localStorage.setItem('botanical2027WidgetOrder',JSON.stringify(getWidgetOrder()))}catch(e){}updateMoveButtons()}
 function updateMoveButtons(){const cards=Array.from(document.querySelectorAll('#dashboardGrid>[data-widget]'));cards.forEach((card,i)=>{const buttons=card.querySelectorAll('.move-controls button');if(buttons.length===2){buttons[0].disabled=i===0;buttons[1].disabled=i===cards.length-1}})}
 
-function init(){try{const savedOrder=JSON.parse(localStorage.getItem('botanical2027WidgetOrder')||'null');if(Array.isArray(savedOrder))applyWidgetOrder(savedOrder)}catch(e){};try{data=JSON.parse(localStorage.getItem('botanical2027')||'{}')}catch(e){data={}};Object.keys(defaults).forEach(k=>{if(!Array.isArray(data[k]))data[k]=defaults[k].map(t=>({text:t,done:false}))});const todayKey=localDateKey(new Date());if(!data.dailyDate){data.dailyDate=todayKey}else if(data.dailyDate!==todayKey){data.daily=(data.daily||[]).map(item=>({...item,done:false}));data.dailyDate=todayKey;try{localStorage.setItem('botanical2027',JSON.stringify(data))}catch(e){}}data.goals=data.goals||[{text:"Create routines that feel good",progress:0},{text:"Make more room for fun",progress:0}];data.events=data.events||[];data.checks=data.checks||{};renderAll();document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});let now=new Date(),start=new Date(2027,0,1),end=new Date(2028,0,1),pct=Math.max(0,Math.min(100,Math.round((now-start)/(end-start)*100)));document.getElementById('yearPercent').textContent=pct+'%';document.getElementById('yearBar').style.width=pct+'%';document.getElementById('yearMessage').textContent=now<start?'Your next chapter begins January 1, 2027.':now>=end?'A year of growth, gathered in one place.':pct+'% of the year has unfolded.';let sel=document.getElementById('monthSelect');['January','February','March','April','May','June','July','August','September','October','November','December'].forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m;sel.append(o)});sel.onchange=renderCalendar;sel.value=now.getFullYear()===2027?now.getMonth():0;renderCalendar();renderHomeWidgets();document.getElementById('prompts').innerHTML=['What felt like a small victory today?','What do I need more of this week?','What am I ready to let go of?','When did I feel most like myself recently?'].map(q=>`<div class="listitem"><span>${q}</span><button class="smallbtn" onclick="insertPrompt(${JSON.stringify(q)})">Use</button></div>`).join('');['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites','intentions'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=data[id]||''});document.getElementById('intentions').textContent=data.intentions||'Prioritize myself · Make space for joy · Choose consistency over perfection';let qn=document.getElementById('quickNote');if(qn)qn.value=data.quickNote||'';applyHeroPhoto();applyForestPhoto();let photoInput=document.getElementById('heroPhotoInput');if(photoInput)photoInput.addEventListener('change',handleHeroPhoto);let forestInput=document.getElementById('forestPhotoInput');if(forestInput)forestInput.addEventListener('change',handleForestPhoto)}
+function init(){try{const savedOrder=JSON.parse(localStorage.getItem('botanical2027WidgetOrder')||'null');if(Array.isArray(savedOrder))applyWidgetOrder(savedOrder)}catch(e){};try{data=JSON.parse(localStorage.getItem('botanical2027')||'{}')}catch(e){data={}};Object.keys(defaults).forEach(k=>{if(!Array.isArray(data[k]))data[k]=defaults[k].map(t=>({text:t,done:false}))});const todayKey=localDateKey(new Date());if(!data.dailyDate){data.dailyDate=todayKey}else if(data.dailyDate!==todayKey){data.daily=(data.daily||[]).map(item=>({...item,done:false}));data.dailyDate=todayKey;try{localStorage.setItem('botanical2027',JSON.stringify(data))}catch(e){}}data.goals=data.goals||[{text:"Create routines that feel good",progress:0},{text:"Make more room for fun",progress:0}];data.events=data.events||[];data.checks=data.checks||{};renderAll();document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});let now=new Date(),start=new Date(2027,0,1),end=new Date(2028,0,1),pct=Math.max(0,Math.min(100,Math.round((now-start)/(end-start)*100)));document.getElementById('yearPercent').textContent=pct+'%';document.getElementById('yearBar').style.width=pct+'%';document.getElementById('yearMessage').textContent=now<start?'Your next chapter begins January 1, 2027.':now>=end?'A year of growth, gathered in one place.':pct+'% of the year has unfolded.';let sel=document.getElementById('monthSelect');['January','February','March','April','May','June','July','August','September','October','November','December'].forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m;sel.append(o)});sel.onchange=renderCalendar;sel.value=now.getFullYear()===2027?now.getMonth():0;renderCalendar();renderHomeWidgets();document.getElementById('prompts').innerHTML=['What felt like a small victory today?','What do I need more of this week?','What am I ready to let go of?','When did I feel most like myself recently?'].map(q=>`<div class="listitem"><span>${q}</span><button class="smallbtn" onclick="insertPrompt(${JSON.stringify(q)})">Use</button></div>`).join('');['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites','intentions'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=data[id]||''});const intentions=document.getElementById('intentions');if(intentions)intentions.textContent=data.intentions||'Prioritize myself · Make space for joy · Choose consistency over perfection';let qn=document.getElementById('quickNote');if(qn)qn.value=data.quickNote||'';applyHeroPhoto();applyForestPhoto();let photoInput=document.getElementById('heroPhotoInput');if(photoInput)photoInput.addEventListener('change',handleHeroPhoto);let forestInput=document.getElementById('forestPhotoInput');if(forestInput)forestInput.addEventListener('change',handleForestPhoto)}
 function applyForestPhoto(){if(data.forestPhoto)document.documentElement.style.setProperty('--forest-photo',`url("${data.forestPhoto}")`)}
 function handleForestPhoto(event){let file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),max=2200,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);data.forestPhoto=canvas.toDataURL('image/jpeg',.72);try{localStorage.setItem('botanical2027',JSON.stringify(data));applyForestPhoto();toast()}catch(err){delete data.forestPhoto;alert('That image is too large to save on this device. Try a smaller photo.')}};img.src=reader.result};reader.readAsDataURL(file)}
 function applyHeroPhoto(){let hero=document.querySelector('.dash-hero');if(!hero)return;if(data.heroPhoto){hero.style.setProperty('--hero-photo',`url("${data.heroPhoto}")`);hero.classList.add('has-photo')}}
@@ -532,24 +567,32 @@ function resetDailyTasks(){if(!confirm('Start a fresh day? This will uncheck tod
 function renderDailyCount(){let a=data.daily.filter(x=>x.done).length;document.getElementById('dailyCount').textContent=a+' / '+data.daily.length;let bar=document.getElementById('dailyBar');if(bar)bar.style.width=(data.daily.length?Math.round(a/data.daily.length*100):0)+'%';let label=document.getElementById('dailyDateLabel');if(label)label.textContent='little things, one at a time · '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}
 function addItem(key){let el=document.getElementById(key+'Input'),v=el.value.trim();if(!v)return;data[key].push({text:v,done:false});el.value='';save();renderAll()}
 function addGoal(){let el=document.getElementById('goalInput'),v=el.value.trim();if(!v)return;data.goals.push({text:v,progress:0});el.value='';save();renderGoals()}
-function renderGoals(){let el=document.getElementById('goalsList');el.innerHTML='';data.goals.forEach((g,i)=>{let d=document.createElement('div');d.className='goal';let head=document.createElement('div');head.className='goalhead';let name=document.createElement('strong');name.textContent=g.text;let pct=document.createElement('span');pct.textContent=g.progress+'%';head.append(name,pct);let inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=g.progress;inp.oninput=()=>{g.progress=+inp.value;pct.textContent=g.progress+'%';document.getElementById('goalCount').textContent=data.goals.filter(x=>x.progress===100).length+' / '+data.goals.length+' complete';save()};let rm=document.createElement('button');rm.className='smallbtn';rm.textContent='Remove';rm.onclick=()=>{data.goals.splice(i,1);save();renderGoals()};d.append(head,inp,rm);el.append(d)});document.getElementById('goalCount').textContent=data.goals.filter(x=>x.progress===100).length+' / '+data.goals.length+' complete'}
+function renderGoals(){let el=document.getElementById('goalsList');if(!el)return;el.innerHTML='';data.goals.forEach((g,i)=>{let d=document.createElement('div');d.className='goal';let head=document.createElement('div');head.className='goalhead';let name=document.createElement('strong');name.textContent=g.text;let pct=document.createElement('span');pct.textContent=g.progress+'%';head.append(name,pct);let inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=g.progress;inp.oninput=()=>{g.progress=+inp.value;pct.textContent=g.progress+'%';const count=document.getElementById('goalCount');if(count)count.textContent=data.goals.filter(x=>x.progress===100).length+' / '+data.goals.length+' complete';save()};let rm=document.createElement('button');rm.className='smallbtn';rm.textContent='Remove';rm.onclick=()=>{data.goals.splice(i,1);save();renderGoals()};d.append(head,inp,rm);el.append(d)});const count=document.getElementById('goalCount');if(count)count.textContent=data.goals.filter(x=>x.progress===100).length+' / '+data.goals.length+' complete'}
 function renderCalendar(){let m=+document.getElementById('monthSelect').value,year=2027;document.getElementById('monthTitle').textContent=new Date(year,m,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});let el=document.getElementById('monthGrid');el.innerHTML='';['S','M','T','W','T','F','S'].forEach(x=>{let d=document.createElement('div');d.className='head';d.textContent=x;el.append(d)});let first=new Date(year,m,1).getDay(),days=new Date(year,m+1,0).getDate();for(let i=0;i<first;i++){let d=document.createElement('div');d.className='blank';el.append(d)}for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;if(new Date().getFullYear()===year&&new Date().getMonth()===m&&new Date().getDate()===n)d.className='today';let has=data.events.some(e=>e.date===`${year}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`);if(has)d.style.borderBottom='3px solid var(--lav)';el.append(d)}renderEvents()}
 function addEvent(){let date=document.getElementById('eventDate').value,name=document.getElementById('eventName').value.trim();if(!date||!name)return;data.events.push({date,name});data.events.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('eventName').value='';save();renderCalendar()}
 function renderEvents(){let el=document.getElementById('eventsList');el.innerHTML='';data.events.forEach((e,i)=>{let d=document.createElement('div');d.className='listitem';let sp=document.createElement('span');sp.textContent=new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+e.name;let rm=document.createElement('button');rm.className='remove';rm.textContent='×';rm.onclick=()=>{data.events.splice(i,1);save();renderCalendar()};d.append(sp,rm);el.append(d)})}
 function renderAll(){renderList('daily','dailyList');renderList('morning','morning');renderList('evening','evening');renderList('careTasks','careTasks');renderList('habits','habitList');renderList('bucket','bucketList');renderGoals();['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites'].forEach(id=>{let el=document.getElementById(id);if(el)el.value=data[id]||''});if(document.getElementById('monthSelect').options.length)renderCalendar();renderHomeWidgets()}
 function jumpTo(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll('.section').forEach(section=>section.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===id));
+  target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 const PERSONAL_PREFS_KEY='botanical2027Preferences';
 const themePresets={forest:{theme:'forest',accent:'#91b99b'},moon:{theme:'moon',accent:'#a99bc9'},rose:{theme:'rose',accent:'#c49a9e'},forestLilac:{theme:'forestLilac',accent:'#b7a4d4'}};
 function applyThemeSurface(theme){const t=themePresets[theme]?theme:'forest';document.body.dataset.activeTheme=t;document.body.classList.remove('theme-moon','theme-rose','theme-forest-lilac');if(t==='moon')document.body.classList.add('theme-moon');if(t==='rose')document.body.classList.add('theme-rose');if(t==='forestLilac')document.body.classList.add('theme-forest-lilac');const palettes={forest:{top:'rgba(22,48,37,.88)',bottom:'rgba(10,27,20,.92)',border:'rgba(169,196,165,.38)',hero:'rgba(16,39,29,.86)',accent:'#91b99b',heading:'#dce9d9'},moon:{top:'rgba(48,39,67,.93)',bottom:'rgba(20,22,34,.96)',border:'rgba(185,168,221,.68)',hero:'rgba(39,29,58,.94)',accent:'#a99bc9',heading:'#d5c9f0'},rose:{top:'rgba(68,43,49,.93)',bottom:'rgba(30,24,29,.96)',border:'rgba(210,168,167,.68)',hero:'rgba(56,34,42,.94)',accent:'#c49a9e',heading:'#e2b8bd'},forestLilac:{top:'rgba(23,49,38,.93)',bottom:'rgba(12,27,22,.96)',border:'rgba(169,149,202,.68)',hero:'rgba(17,43,32,.94)',accent:'#b7a4d4',heading:'#c9b9e8'}};const q=palettes[t];document.documentElement.style.setProperty('--user-accent',q.accent);document.documentElement.style.setProperty('--theme-card-top',q.top);document.documentElement.style.setProperty('--theme-card-bottom',q.bottom);document.documentElement.style.setProperty('--theme-card-border',q.border);document.documentElement.style.setProperty('--theme-hero-top',q.hero);document.documentElement.style.setProperty('--user-text-accent',q.heading);document.querySelectorAll('.card,.glass-card').forEach(el=>{el.style.setProperty('background','linear-gradient(145deg,'+q.top+','+q.bottom+')','important');el.style.setProperty('border-color',q.border,'important')});document.querySelectorAll('.dash-hero').forEach(el=>el.style.setProperty('background-image','linear-gradient(105deg,'+q.hero+','+q.bottom+'),var(--hero-photo,transparent)','important'));document.querySelectorAll('[data-theme-choice]').forEach(b=>{const selected=b.dataset.themeChoice===t;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected?'true':'false')});}
 function readPersonalPrefs(){try{return JSON.parse(localStorage.getItem(PERSONAL_PREFS_KEY)||'{}')}catch(e){return {}}}
-function savePersonalPrefs(p){try{localStorage.setItem(PERSONAL_PREFS_KEY,JSON.stringify(p))}catch(e){}}
+function savePersonalPrefs(p){try{localStorage.setItem(PERSONAL_PREFS_KEY,JSON.stringify(p));return true}catch(e){showSettingsFeedback('Safari could not save this setting. Check available website storage.',true);return false}}
+function showSettingsFeedback(message,isError){const status=document.getElementById('settingsSaveStatus');if(status){status.textContent=message;status.classList.toggle('settings-error',!!isError);status.setAttribute('role',isError?'alert':'status')} }
 function applyPersonalPrefs(p){const theme=p.theme||'forest';document.body.classList.remove('glass-soft','glass-strong','reduce-motion','hide-welcome','hide-dock');applyThemeSurface(theme);if(p.glass===1)document.body.classList.add('glass-soft');if(p.glass===3)document.body.classList.add('glass-strong');if(p.reduceMotion)document.body.classList.add('reduce-motion');if(p.showWelcome===false)document.body.classList.add('hide-welcome');if(p.showDock===false)document.body.classList.add('hide-dock');document.documentElement.style.setProperty('--user-accent',p.accent||themePresets[theme].accent);const textTones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-text-accent',textTones[p.textTone||'lilac']);document.documentElement.style.setProperty('--user-font-scale',(p.fontScale||100)/100);const accent=document.getElementById('accentPicker'),font=document.getElementById('fontScale'),glass=document.getElementById('glassLevel'),tone=document.getElementById('textTonePicker');if(accent)accent.value=p.accent||themePresets[theme].accent;if(tone)tone.value=p.textTone||'lilac';if(font)font.value=p.fontScale||100;if(glass)glass.value=p.glass||2;const motion=document.getElementById('reduceMotion'),welcome=document.getElementById('showWelcome'),dock=document.getElementById('showDock');if(motion)motion.checked=!!p.reduceMotion;if(welcome)welcome.checked=p.showWelcome!==false;if(dock)dock.checked=p.showDock!==false;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=(p.fontScale||100)+'%';if(gv)gv.textContent=({1:'Clearer',2:'Balanced',3:'Frosted'})[p.glass||2];document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===theme))}
 let appearanceDraft=null;
 function currentAppearance(){const p=readPersonalPrefs();return {theme:p.theme||'forest',accent:p.accent||themePresets[p.theme||'forest'].accent,textTone:p.textTone||'lilac',fontScale:p.fontScale||100,glass:p.glass||2}}
 function markAppearancePending(){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Previewing changes · tap Save appearance to keep them';}
 function previewAppearance(patch){appearanceDraft={...(appearanceDraft||currentAppearance()),...patch};const p=appearanceDraft;const theme=themePresets[p.theme]||themePresets.forest;document.body.classList.remove('glass-soft','glass-strong');applyThemeSurface(p.theme||'forest');if(Number(p.glass)===1)document.body.classList.add('glass-soft');if(Number(p.glass)===3)document.body.classList.add('glass-strong');const tones={lilac:'#c9b9e8',sage:'#a9c4a5',cream:'#eee4cf',rose:'#d6a5b4'};document.documentElement.style.setProperty('--user-accent',p.accent||theme.accent);document.documentElement.style.setProperty('--user-text-accent',tones[p.textTone]||tones.lilac);document.documentElement.style.setProperty('--user-font-scale',(Number(p.fontScale)||100)/100);document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===p.theme));const a=document.getElementById('accentPicker'),t=document.getElementById('textTonePicker'),f=document.getElementById('fontScale'),g=document.getElementById('glassLevel');if(a)a.value=p.accent||theme.accent;if(t)t.value=p.textTone;if(f)f.value=p.fontScale;if(g)g.value=p.glass;const fv=document.getElementById('fontScaleValue'),gv=document.getElementById('glassLevelValue');if(fv)fv.textContent=p.fontScale+'%';if(gv)gv.textContent=({1:'Clearer',2:'Balanced',3:'Frosted'})[p.glass]||'Balanced';markAppearancePending();}
-function saveAppearanceSettings(){const p=appearanceDraft||currentAppearance();const saved={...readPersonalPrefs(),...p};savePersonalPrefs(saved);appearanceDraft=null;applyPersonalPrefs(saved);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Appearance saved on this iPad';if(typeof toast==='function')toast('Appearance saved');}
-function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};savePersonalPrefs(p);applyPersonalPrefs(p);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Saved on this iPad';}
+function saveAppearanceSettings(){const p=appearanceDraft||currentAppearance();const saved={...readPersonalPrefs(),...p};if(!savePersonalPrefs(saved))return false;appearanceDraft=null;applyPersonalPrefs(saved);showSettingsFeedback('Appearance saved on this iPad');if(typeof toast==='function')toast('Appearance saved');return true;}
+function updatePrefs(patch){const p={...readPersonalPrefs(),...patch};if(!savePersonalPrefs(p))return false;applyPersonalPrefs(p);showSettingsFeedback('Saved on this iPad');return true;}
 function setThemePreset(theme){const p=themePresets[theme]||themePresets.forest;previewAppearance({...p,textTone:theme==='moon'?'lilac':theme==='rose'?'rose':theme==='forestLilac'?'lilac':'sage'});}
 function setCustomAccent(accent){previewAppearance({accent})}
 function setTextTone(textTone){previewAppearance({textTone})}
@@ -611,19 +654,19 @@ function renderCustomWidgets(){
    (w.items||[]).forEach((it,i)=>{
     const row=document.createElement('label');row.className='custom-list-item';
     const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;
-    cb.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target&&target.items[i]){target.items[i].done=cb.checked;writeCustomWidgets(all)}};
+    cb.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target&&target.items[i]){target.items[i].done=cb.checked;if(writeCustomWidgets(all)){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Checklist updated'}}};
     const txt=document.createElement('span');txt.textContent=it.text;row.append(cb,txt);card.append(row)
    });
    const add=document.createElement('div');add.className='custom-widget-add';
    const field=document.createElement('input');field.type='text';field.placeholder='Add a list item';field.setAttribute('aria-label','New checklist item');
    const btn=document.createElement('button');btn.type='button';btn.textContent='＋';
-   btn.onclick=()=>{const val=field.value.trim();if(!val)return;const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);target.items=target.items||[];target.items.push({text:val,done:false});writeCustomWidgets(all);renderCustomWidgets()};
+   btn.onclick=()=>{const val=field.value.trim();if(!val)return;const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);target.items=target.items||[];target.items.push({text:val,done:false});if(writeCustomWidgets(all))renderCustomWidgets()};
    add.append(field,btn);card.append(add)
   }else{
    const field=document.createElement('textarea');field.value=w.content||'';
    field.placeholder=w.type==='reminder'?'Write a reminder…':'Write a little something…';
    field.setAttribute('aria-label',w.title+' content');
-   field.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target){target.content=field.value;writeCustomWidgets(all);toast()}};
+   field.onchange=()=>{const all=readCustomWidgets(),target=all.find(x=>x.id===w.id);if(target){target.content=field.value;if(writeCustomWidgets(all)){const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Widget content saved';toast()}}};
    card.append(field)
   }
   const tools=document.createElement('div');tools.className='custom-widget-tools';
@@ -639,7 +682,7 @@ function renderCustomWidgets(){
   Object.entries(CUSTOM_WIDGET_ACCENTS).forEach(([key,value])=>{const option=document.createElement('option');option.value=key;option.textContent=value.label;if((w.accent||'lilac')===key)option.selected=true;select.append(option)});
   select.addEventListener('change',()=>{setCustomWidgetAccent(w.id,select.value);const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Widget accent saved on this iPad';});
   const del=document.createElement('button');del.type='button';del.textContent='Delete';
-  del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id));renderCustomWidgets()}};
+  del.onclick=()=>{if(confirm('Delete '+w.title+' and its contents?')){if(writeCustomWidgets(readCustomWidgets().filter(x=>x.id!==w.id))){renderCustomWidgets();const status=document.getElementById('settingsSaveStatus');if(status)status.textContent='Custom widget deleted'}}};
   managerControls.append(select,del);row.append(name,managerControls);manager.append(row)
  });
  if(!items.length)manager.textContent='No custom widgets yet — create your first one above.'
@@ -648,8 +691,8 @@ function renderCustomWidgets(){
 
 const NAV_DEFAULTS={care:{icon:'✿',label:'Self care'},goals:{icon:'✧',label:'Goals'},habits:{icon:'☘︎',label:'Habits'},calendar:{icon:'☾',label:'Calendar'},journal:{icon:'✎',label:'Journal'},bucket:{icon:'♡',label:'Little joys'}};
 function applyNavigationStudio(){const p=readPersonalPrefs(),nav=p.navigation||{};Object.keys(NAV_DEFAULTS).forEach(id=>{const item=nav[id]||{},button=document.querySelector('.nav [data-tab="'+id+'"]');if(button){button.hidden=item.visible===false;button.textContent=(item.icon||NAV_DEFAULTS[id].icon)+' '+(item.label||NAV_DEFAULTS[id].label)}const icon=document.querySelector('[data-nav-icon="'+id+'"]'),label=document.querySelector('[data-nav-label="'+id+'"]'),visible=document.querySelector('[data-nav-visible="'+id+'"]');if(icon)icon.value=item.icon||NAV_DEFAULTS[id].icon;if(label)label.value=item.label||NAV_DEFAULTS[id].label;if(visible)visible.checked=item.visible!==false})}
-function setNavItem(id,key,value){const p=readPersonalPrefs(),nav={...(p.navigation||{})},item={...(nav[id]||{})};if(key==='icon')item.icon=(value||'').trim().slice(0,3)||NAV_DEFAULTS[id].icon;if(key==='label')item.label=(value||'').trim().slice(0,18)||NAV_DEFAULTS[id].label;if(key==='visible')item.visible=!!value;nav[id]=item;updatePrefs({navigation:nav});applyNavigationStudio()}
-function resetNavigationStudio(){updatePrefs({navigation:{}});applyNavigationStudio()}
+function setNavItem(id,key,value){const p=readPersonalPrefs(),nav={...(p.navigation||{})},item={...(nav[id]||{})};if(key==='icon')item.icon=(value||'').trim().slice(0,3)||NAV_DEFAULTS[id].icon;if(key==='label')item.label=(value||'').trim().slice(0,18)||NAV_DEFAULTS[id].label;if(key==='visible')item.visible=!!value;nav[id]=item;if(updatePrefs({navigation:nav})){applyNavigationStudio();showSettingsFeedback('Navigation change saved')}}
+function resetNavigationStudio(){if(updatePrefs({navigation:{}})){applyNavigationStudio();showSettingsFeedback('Navigation shortcuts reset')}}
 
 
 const BACKGROUND_GALLERY_KEY='botanical2027BackgroundGallery';
@@ -665,10 +708,10 @@ function useDefaultForest(){delete data.forestPhoto;try{localStorage.setItem('bo
 const DOCK_ICON_SETS={botanical:{home:'⌂',care:'✿',habits:'☘︎',calendar:'❧',journal:'✎'},celestial:{home:'✧',care:'☼',habits:'☽',calendar:'☾',journal:'☆'},minimal:{home:'⌂',care:'＋',habits:'✓',calendar:'□',journal:'✎'}};
 const DOCK_DEFAULT_LABELS={home:'Home',care:'Care',habits:'Habits',calendar:'Calendar',journal:'Journal'};
 function applyDockPrefs(){const p=readPersonalPrefs(),icons=p.dockIcons||{},labels=p.dockLabels||{};Object.keys(DOCK_DEFAULT_LABELS).forEach(id=>{const item=document.querySelector('[data-dock="'+id+'"]');if(item){const s=item.querySelector('span'),sm=item.querySelector('small');if(s)s.textContent=icons[id]||DOCK_ICON_SETS.botanical[id];if(sm)sm.textContent=labels[id]||DOCK_DEFAULT_LABELS[id]}const ii=document.querySelector('[data-dock-icon="'+id+'"]'),li=document.querySelector('[data-dock-label="'+id+'"]');if(ii)ii.value=icons[id]||DOCK_ICON_SETS.botanical[id];if(li)li.value=labels[id]||DOCK_DEFAULT_LABELS[id]})}
-function setDockIcon(id,value){const clean=(value||'').trim().slice(0,3)||DOCK_ICON_SETS.botanical[id],p=readPersonalPrefs();updatePrefs({dockIcons:{...(p.dockIcons||{}),[id]:clean}});applyDockPrefs();toast()}
-function setDockLabel(id,value){const clean=(value||'').trim().slice(0,16)||DOCK_DEFAULT_LABELS[id],p=readPersonalPrefs();updatePrefs({dockLabels:{...(p.dockLabels||{}),[id]:clean}});applyDockPrefs();toast()}
-function setDockIconSet(name){const icons=DOCK_ICON_SETS[name]||DOCK_ICON_SETS.botanical;updatePrefs({dockIcons:icons});applyDockPrefs();toast()}
-function resetDockIcons(){updatePrefs({dockIcons:{},dockLabels:{}});applyDockPrefs()}
+function setDockIcon(id,value){const clean=(value||'').trim().slice(0,3)||DOCK_ICON_SETS.botanical[id],p=readPersonalPrefs();if(updatePrefs({dockIcons:{...(p.dockIcons||{}),[id]:clean}})){applyDockPrefs();toast()}}
+function setDockLabel(id,value){const clean=(value||'').trim().slice(0,16)||DOCK_DEFAULT_LABELS[id],p=readPersonalPrefs();if(updatePrefs({dockLabels:{...(p.dockLabels||{}),[id]:clean}})){applyDockPrefs();toast()}}
+function setDockIconSet(name){const icons=DOCK_ICON_SETS[name]||DOCK_ICON_SETS.botanical;if(updatePrefs({dockIcons:icons})){applyDockPrefs();toast()}}
+function resetDockIcons(){if(updatePrefs({dockIcons:{},dockLabels:{}})){applyDockPrefs();showSettingsFeedback('Shortcut icons and labels reset')}}
 
 
 const DOCK_ICON_DEFAULTS={home:'⌂',care:'✿',habits:'☘︎',calendar:'☾',journal:'✎'};
@@ -680,19 +723,57 @@ function setDockIconPreset(name){updatePrefs({dockSymbols:DOCK_ICON_PRESETS[name
 
 const WIDGET_DEFAULTS={daily:"Today's plan",calendar:"Your calendar",morning:"Morning ritual",habits:"Habit garden",evening:"Evening ritual",care:"Care reminders",focus:"Monthly focus",note:"Quick note"};
 function applyWidgetPrefs(){const p=readPersonalPrefs(),hidden=p.hiddenWidgets||[],names=p.widgetNames||{};Object.keys(WIDGET_DEFAULTS).forEach(id=>{const card=document.querySelector('#dashboardGrid [data-widget="'+id+'"]');if(card)card.classList.toggle('widget-hidden',hidden.includes(id));const input=document.querySelector('[data-widget-title="'+id+'"]');if(input)input.value=names[id]||WIDGET_DEFAULTS[id];const check=document.querySelector('[data-widget-visible="'+id+'"]');if(check)check.checked=!hidden.includes(id);if(card){const h=card.querySelector('.widget-head h2');if(h)h.textContent=names[id]||WIDGET_DEFAULTS[id]}})}
-function setWidgetVisible(id,visible){const p=readPersonalPrefs(),hidden=new Set(p.hiddenWidgets||[]);if(visible)hidden.delete(id);else hidden.add(id);updatePrefs({hiddenWidgets:Array.from(hidden)});applyWidgetPrefs();toast()}
-function setWidgetTitle(id,value){const clean=(value||'').trim().slice(0,28)||WIDGET_DEFAULTS[id];const p=readPersonalPrefs(),names={...(p.widgetNames||{}),[id]:clean};updatePrefs({widgetNames:names});applyWidgetPrefs();toast()}
-function resetWidgetPersonalization(){updatePrefs({hiddenWidgets:[],widgetNames:{}});applyWidgetPrefs()}
+function setWidgetVisible(id,visible){const p=readPersonalPrefs(),hidden=new Set(p.hiddenWidgets||[]);if(visible)hidden.delete(id);else hidden.add(id);if(updatePrefs({hiddenWidgets:Array.from(hidden)})){applyWidgetPrefs();showSettingsFeedback((WIDGET_DEFAULTS[id]||'Widget')+(visible?' shown':' hidden')+' · saved');toast()}}
+function setWidgetTitle(id,value){const clean=(value||'').trim().slice(0,28)||WIDGET_DEFAULTS[id];const p=readPersonalPrefs(),names={...(p.widgetNames||{}),[id]:clean};if(updatePrefs({widgetNames:names})){applyWidgetPrefs();showSettingsFeedback('Widget title saved');toast()}}
+function resetWidgetPersonalization(){if(updatePrefs({hiddenWidgets:[],widgetNames:{}})){applyWidgetPrefs();showSettingsFeedback('Dashboard widgets restored to defaults')}}
 
 
-document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.dock-item').forEach(x=>x.classList.toggle('active',x.dataset.dock===id));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+
 function renderMiniList(key,id,limit){let el=document.getElementById(id);if(!el)return;el.innerHTML='';(data[key]||[]).slice(0,limit).forEach((it,i)=>{let row=document.createElement('label');row.className='habit';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.onchange=()=>{it.done=cb.checked;save();renderHomeWidgets();if(key==='morning')renderList('morning','morning');if(key==='habits')renderList('habits','habitList')};let span=document.createElement('span');span.textContent=it.text;if(it.done)span.style.textDecoration='line-through';row.append(cb,span);el.append(row)});if(!(data[key]||[]).length){let empty=document.createElement('div');empty.className='empty-note';empty.textContent='Add a little something in your tracker.';el.append(empty)}}
 function renderHomeWidgets(){renderMiniList('morning','homeMorning',4);renderMiniList('evening','homeEvening',4);renderMiniList('habits','homeHabits',5);renderMiniList('careTasks','homeCareTasks',4);let hDone=(data.habits||[]).filter(x=>x.done).length;let hc=document.getElementById('habitCount');if(hc)hc.textContent=hDone+' / '+(data.habits||[]).length+' tended';let f=document.getElementById('homeFocus');if(f)f.textContent=data.monthFocus||'Make room for what matters.';let n=document.getElementById('homeNextStep');if(n)n.textContent=data.nextStep||'Choose one small next step.';renderMiniCalendar();renderHomeEvents()}
 function renderMiniCalendar(){let el=document.getElementById('miniCalendar');if(!el)return;let now=new Date(),year=2027,month=now.getFullYear()===2027?now.getMonth():0;let title=document.getElementById('miniMonthTitle');if(title)title.textContent=new Date(year,month,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});el.innerHTML='';['S','M','T','W','T','F','S'].forEach(x=>{let d=document.createElement('div');d.className='mini-head';d.textContent=x;el.append(d)});let first=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();for(let i=0;i<first;i++){let d=document.createElement('div');d.style.background='transparent';el.append(d)}for(let n=1;n<=days;n++){let d=document.createElement('div');d.textContent=n;let date=`${year}-${String(month+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;if(now.getFullYear()===year&&now.getMonth()===month&&now.getDate()===n)d.classList.add('mini-today');if((data.events||[]).some(e=>e.date===date))d.classList.add('mini-has-event');d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Open '+new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric'}));d.onclick=()=>{jumpTo('calendar');let input=document.getElementById('eventDate');if(input)input.value=date};d.onkeydown=(ev)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();d.click()}};el.append(d)}}
 function renderHomeEvents(){let el=document.getElementById('homeEvents');if(!el)return;el.innerHTML='';let today=new Date(),key=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;let upcoming=(data.events||[]).filter(e=>e.date>=key).slice(0,3);if(!upcoming.length){let d=document.createElement('div');d.className='empty-note';d.textContent='Nothing on the calendar yet. A little breathing room.';el.append(d);return}upcoming.forEach(e=>{let d=document.createElement('div');d.className='listitem';let span=document.createElement('span');span.textContent=new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+e.name;d.append(span);el.append(d)})}
 function saveQuickNote(){let el=document.getElementById('quickNote');data.quickNote=el.value;localStorage.setItem('botanical2027',JSON.stringify(data));let s=document.getElementById('quickNoteStatus');if(s)s.textContent='Saved on this device · just now'}
-function exportBackup(){try{save();let payload={app:'Botanical Yearbook',version:6,exportedAt:new Date().toISOString(),data};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Botanical_Yearbook_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);let s=document.getElementById('backupStatus');if(s)s.textContent='Backup prepared · check your Files or Downloads folder';}catch(err){alert('Could not create the backup on this device. Please try again.')}}
-function importBackup(event){let file=event.target.files&&event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let payload=JSON.parse(reader.result);let incoming=payload&&payload.data?payload.data:payload;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Invalid backup');if(!confirm('Restore this backup? It will replace the dashboard data currently saved in this browser.'))return;data=incoming;localStorage.setItem('botanical2027',JSON.stringify(data));location.reload()}catch(err){alert('That file does not look like a valid Botanical Yearbook backup. Your current dashboard data has not been changed.')}finally{event.target.value=''}};reader.readAsText(file)}
+function exportBackup(){
+ try{
+  ['beautyNotes','monthFocus','nextStep','weeklyReflection','journalText','favorites'].forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value});
+  const payload={app:'Botanical Yearbook',version:7,exportedAt:new Date().toISOString(),data,
+   settings:{preferences:localStorage.getItem(PERSONAL_PREFS_KEY)||'{}',customWidgets:localStorage.getItem(CUSTOM_WIDGET_KEY)||'[]',backgroundGallery:localStorage.getItem('botanical2027BackgroundGallery')||'[]'}};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Botanical_Yearbook_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);const status=document.getElementById('backupStatus');if(status)status.textContent='Complete backup prepared · includes dashboard data and personalization';
+ }catch(err){const status=document.getElementById('backupStatus');if(status)status.textContent='Could not create backup. Your current data is unchanged.';alert('Could not create the backup on this device. Please try again.')}
+}
+function importBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const keys=['botanical2027',PERSONAL_PREFS_KEY,CUSTOM_WIDGET_KEY,'botanical2027BackgroundGallery'];
+  const before={};keys.forEach(k=>before[k]=localStorage.getItem(k));
+  try{
+   const payload=JSON.parse(reader.result),incoming=payload&&payload.data?payload.data:payload;
+   if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||(!Array.isArray(incoming.daily)&&!Array.isArray(incoming.events)))throw new Error('Invalid backup');
+   const settings=payload&&payload.settings?payload.settings:null;
+   let prefs='{}',widgets='[]',gallery='[]';
+   if(settings){
+    prefs=typeof settings.preferences==='string'?settings.preferences:JSON.stringify(settings.preferences||{});
+    widgets=typeof settings.customWidgets==='string'?settings.customWidgets:JSON.stringify(settings.customWidgets||[]);
+    gallery=typeof settings.backgroundGallery==='string'?settings.backgroundGallery:JSON.stringify(settings.backgroundGallery||[]);
+    const parsedPrefs=JSON.parse(prefs),parsedWidgets=JSON.parse(widgets),parsedGallery=JSON.parse(gallery);
+    if(!parsedPrefs||typeof parsedPrefs!=='object'||Array.isArray(parsedPrefs)||!Array.isArray(parsedWidgets)||!Array.isArray(parsedGallery))throw new Error('Invalid settings');
+   }
+   if(!confirm('Restore this backup? It will replace dashboard data and, for complete backups, saved personalization on this browser.'))return;
+   localStorage.setItem('botanical2027',JSON.stringify(incoming));
+   if(settings){localStorage.setItem(PERSONAL_PREFS_KEY,prefs);localStorage.setItem(CUSTOM_WIDGET_KEY,widgets);localStorage.setItem('botanical2027BackgroundGallery',gallery)}
+   location.reload();
+  }catch(err){
+   keys.forEach(k=>{try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(rollbackError){}});
+   alert('That file could not be restored. Your existing dashboard and settings have been kept.');
+  }finally{event.target.value=''}
+ };
+ reader.onerror=()=>{alert('Could not read that backup file. Please try again.');event.target.value=''};
+ reader.readAsText(file);
+}
 function editIntentions(){let v=prompt('Write your yearly intentions, separated by ·',data.intentions||'Prioritize myself · Make space for joy · Choose consistency over perfection');if(v!==null){data.intentions=v;document.getElementById('intentions').textContent=v;save()}}
 function clearJournal(){if(confirm('Clear this journal page?')){document.getElementById('journalText').value='';save()}}
 function insertPrompt(q){let el=document.getElementById('journalText');el.value+=(el.value?'\n\n':'')+q+'\n';el.focus();save()}
@@ -825,7 +906,9 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
     document.querySelectorAll('button[data-theme-choice]').forEach(function (button) {
       button.addEventListener('click', function (event) {
         event.preventDefault();
-        preview(button.getAttribute('data-theme-choice'));
+        var selectedTheme = button.getAttribute('data-theme-choice');
+        preview(selectedTheme);
+        if (typeof window.setThemePreset === 'function') window.setThemePreset(selectedTheme);
       }, { passive:false });
     });
     var saveButton = document.getElementById('botanicalThemeSave');
@@ -833,6 +916,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
       saveButton.addEventListener('click', function (event) {
         event.preventDefault();
         save();
+        if (typeof window.saveAppearanceSettings === 'function') window.saveAppearanceSettings();
       });
     }
     paint(savedTheme);
